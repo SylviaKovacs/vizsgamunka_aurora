@@ -1,0 +1,30 @@
+<section class="services-hero">
+  <div class="hero-content">
+    <h2>Szolgáltatásaink</h2>
+    <p>Válassz a legnépszerűbb kezeléseink közül, és foglalj időpontot pár kattintással.</p>
+    <a class="hero-cta" routerLink="/main/appointment">Időpontfoglalás</a>
+  </div>
+</section>
+
+<section class="services-section">
+
+  <div *ngIf="!errorMessage && services.length === 0" class="empty">
+    Jelenleg nincs elérhető szolgáltatás.
+  </div>
+
+  <div class="services-grid">
+    <div *ngFor="let service of services" class="service-card">
+      <div class="service-top">
+        <h3>{{ service.name }}</h3>
+        <span class="price">{{ service.price }} Ft</span>
+      </div>
+
+      <p class="service-desc">{{ service.description || 'Rövid, elegáns kezelésleírás hamarosan.' }}</p>
+
+      <div class="service-meta">
+        <span class="duration">{{ service.duration }} perc</span>
+        <a class="card-cta" routerLink="/main/appointment">Foglalás</a>
+      </div>
+    </div>
+  </div>
+</section>

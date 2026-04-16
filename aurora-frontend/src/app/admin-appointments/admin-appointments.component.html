@@ -1,0 +1,456 @@
+<div class="admin-container">
+
+  <h2>Foglalások kezelése</h2>
+
+  <div class="admin-toolbar">
+    <div class="view-switch">
+      <button
+        [class.active]="viewMode === 'list'"
+        (click)="setViewMode('list')"
+      >
+        Lista nézet
+      </button>
+
+      <button
+        [class.active]="viewMode === 'calendar'"
+        (click)="setViewMode('calendar')"
+      >
+        Naptár nézet
+      </button>
+
+      <button
+        [class.active]="viewMode === 'staff'"
+        (click)="setViewMode('staff')"
+      >
+        Szakember szerinti
+      </button>
+    </div>
+
+    <button class="export-btn" (click)="exportToCSV()">
+      Exportálás CSV-be
+    </button>
+  </div>
+
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="loading">Betöltés...</div>
+
+  <div *ngIf="viewMode === 'list'">
+    <div class="filters">
+      <input
+        type="text"
+        placeholder="Keresés név, email vagy telefon alapján..."
+        [(ngModel)]="searchText"
+        (input)="applyFilters()"
+      />
+
+
+      <select [(ngModel)]="filterStatus" (change)="applyFilters()">
+        <option value="">Összes státusz</option>
+        <option value="pending">Függőben</option>
+        <option value="confirmed">Megerősítve</option>
+        <option value="completed">Elvégezve</option>
+        <option value="cancelled">Lemondva</option>
+      </select>
+
+      <select [(ngModel)]="filterService" (change)="applyFilters()">
+        <option value="">Összes szolgáltatás</option>
+        <option *ngFor="let s of uniqueServices" [value]="s">{{ s }}</option>
+      </select>
+
+      <select [(ngModel)]="filterStaff" (change)="applyFilters()">
+        <option value="">Összes szakember</option>
+        <option *ngFor="let s of uniqueStaff" [value]="s">{{ s }}</option>
+      </select>
+
+      <input
+        type="date"
+        [(ngModel)]="filterDate"
+        (change)="applyFilters()"
+      />
+
+      <label class="filter-check">
+        <input type="checkbox" [(ngModel)]="filterEditableOnly" (change)="applyFilters()" />
+        Csak szerkeszthető
+      </label>
+    </div>
+
+    <div class="summary-row" *ngIf="appointments.length">
+      <div>Foglalások száma: <strong>{{ appointments.length }}</strong></div>
+      <div>Összbevétel: <strong>{{ totalRevenue | number:'1.0-0' }} Ft</strong></div>
+    </div>
+
+    <table *ngIf="!loading && appointments.length > 0">
+      <thead>
+        <tr>
+          <th>Név</th>
+          <th>Email</th>
+          <th>Telefon</th>
+          <th>Szolgáltatás</th>
+          <th>Szakember</th>
+          <th>Dátum</th>
+          <th>Idő</th>
+          <th>Ár</th>
+          <th>Státusz</th>
+          <th>Művelet</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <ng-container *ngFor="let a of paginatedAppointments">
+          <tr (click)="openDetails(a)">
+            <td>{{ a.name }}</td>
+            <td>{{ a.email }}</td>
+            <td>{{ a.phone }}</td>
+            <td>{{ a.serviceLabel }}</td>
+            <td>{{ a.staffName || 'Nincs megadva' }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>{{ a.price == null ? '-' : (a.price | currency:'HUF':'symbol':'1.0-0') }}</td>
+
+            <td>
+              <select
+                class="status-select"
+                [ngClass]="a.status"
+                [ngModel]="a.status"
+                (ngModelChange)="updateStatus(a.id, $event)"
+                (click)="$event.stopPropagation()"
+              >
+                <option value="pending">Függőben</option>
+                <option value="confirmed">Megerősítve</option>
+                <option value="completed">Elvégezve</option>
+                <option value="cancelled">Lemondva</option>
+              </select>
+            </td>
+
+            <td>
+              <div class="action-buttons" (click)="$event.stopPropagation()">
+                <button
+                  (click)="startInlineEdit(a)"
+                  class="secondary-btn"
+                >
+                  Szerkesztés
+                </button>
+                <button
+                  (click)="delete(a.id)"
+                  class="delete-btn"
+                >
+                  Törlés
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="editingId === a.id">
+            <td colspan="10">
+              <div class="inline-edit">
+                <div class="edit-row">
+                  <label>Dátum:</label>
+                  <input type="date" [min]="minEditDate" [(ngModel)]="editDate" (change)="onEditDateChange(a)" />
+                </div>
+
+                <div class="edit-row">
+                  <label>Szakember:</label>
+                  <select [(ngModel)]="editStaffId" (change)="onEditStaffChange(a)">
+                    <option [ngValue]="null">Nincs megadva</option>
+                    <option *ngFor="let s of getEligibleStaff(a)" [ngValue]="s.id">{{ s.name }}</option>
+                  </select>
+                </div>
+
+                <div class="edit-row">
+                  <label>Idő:</label>
+                  <select [(ngModel)]="editTime">
+                    <option *ngFor="let t of editAvailableTimes" [value]="t">{{ t }}</option>
+                  </select>
+                  <div class="hint" *ngIf="!editAvailableTimes.length">Nincs szabad időpont.</div>
+                </div>
+
+                <div class="edit-row">
+                  <label>Előleg:</label>
+                  <input type="number" min="0" step="100" [(ngModel)]="editDepositAmount" />
+                </div>
+
+                <div class="edit-row">
+                  <label>Fizetve:</label>
+                  <input type="number" min="0" step="100" [(ngModel)]="editPaidAmount" />
+                </div>
+
+                <div class="edit-row">
+                  <label>Fizetés:</label>
+                  <select [(ngModel)]="editPaymentMethod">
+                    <option value="">Nincs megadva</option>
+                    <option value="cash">Készpénz</option>
+                    <option value="card">Kártya</option>
+                    <option value="transfer">Utalás</option>
+                  </select>
+                </div>
+
+                <div class="edit-actions">
+                  <button class="secondary-btn" (click)="selectNextAvailableTime()">Következő szabad</button>
+                  <button class="primary" (click)="saveEdit(a)">Mentés</button>
+                  <button class="secondary-btn" (click)="cancelEdit()">Mégse</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+
+    <div class="pagination" *ngIf="appointments.length > 0">
+      <div class="page-size">
+        <label>Elemek száma:</label>
+        <select [(ngModel)]="itemsPerPage" (change)="changeItemsPerPage(itemsPerPage)">
+          <option [value]="5">5</option>
+          <option [value]="10">10</option>
+          <option [value]="25">25</option>
+          <option [value]="50">50</option>
+        </select>
+      </div>
+
+      <div class="page-controls">
+        <button (click)="prevPage()" [disabled]="currentPage === 1">
+          &laquo; Előző
+        </button>
+
+        <button
+          *ngFor="let p of [].constructor(totalPages); let i = index"
+          (click)="goToPage(i + 1)"
+          [class.active]="currentPage === i + 1"
+        >
+          {{ i + 1 }}
+        </button>
+
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+          Következő &raquo;
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && appointments.length === 0">
+      Nincs még foglalás.
+    </div>
+  </div>
+
+  <div class="calendar-view" *ngIf="viewMode === 'calendar'">
+    <div class="calendar-top-bar">
+      <div class="calendar-staff-filter">
+        <label>Szakember:</label>
+        <select [(ngModel)]="calendarStaffFilter" (change)="generateCalendarWeek()">
+          <option value="">Összes</option>
+          <option *ngFor="let s of uniqueStaff" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+
+      <div class="calendar-header">
+        <button class="nav-btn" (click)="prevCalendarWeek()">&lt;</button>
+        <h2>{{ currentWeekStart | date:'yyyy. MMMM' }}</h2>
+        <button class="nav-btn" (click)="nextCalendarWeek()">&gt;</button>
+      </div>
+
+      <button class="export-btn print-btn" (click)="printCalendarWeek()">
+        Hét nyomtatása
+      </button>
+
+      <div class="calendar-print-meta">
+        <div class="print-title">Foglalások naptár nézet</div>
+        <div class="print-week">{{ currentWeekStart | date:'yyyy. MMMM' }}</div>
+        <div class="print-staff" *ngIf="calendarStaffFilter">Szakember: {{ calendarStaffFilter }}</div>
+      </div>
+    </div>
+
+    <div class="calendar-grid">
+      <div class="calendar-day" *ngFor="let day of calendarDays">
+        <div class="calendar-date">
+          {{ day.label }}
+        </div>
+
+        <div class="no-appointments" *ngIf="day.appointments.length === 0">
+          Nincs foglalás
+        </div>
+
+        <div class="appointment-card"
+             *ngFor="let a of day.appointments"
+             [ngClass]="a.status">
+
+          <div class="time">{{ a.time }}</div>
+
+          <div class="service">
+            {{ a.serviceLabel }}
+          </div>
+
+          <div class="price">
+            {{ a.price == null ? '-' : (a.price | currency:'HUF':'symbol':'1.0-0') }}
+          </div>
+
+          <div class="staff">
+            {{ a.staffName }}
+          </div>
+
+          <div class="client">
+            {{ a.name }}
+          </div>
+
+          <div class="status-pill">
+            {{ getStatusLabel(a.status) }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="viewMode === 'staff'" class="staff-view">
+    <div class="staff-block" *ngFor="let group of appointmentsByStaff">
+      <h3>{{ group.staffName }}</h3>
+
+      <div *ngIf="group.appointments.length === 0">
+        Nincs foglalás.
+      </div>
+
+      <table *ngIf="group.appointments.length > 0">
+        <thead>
+          <tr>
+            <th>Név</th>
+            <th>Szolgáltatás</th>
+            <th>Dátum</th>
+            <th>Idő</th>
+            <th>Ár</th>
+            <th>Státusz</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let a of group.appointments">
+            <td>{{ a.name }}</td>
+            <td>{{ a.serviceLabel }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>{{ a.price == null ? '-' : (a.price | currency:'HUF':'symbol':'1.0-0') }}</td>
+            <td>{{ a.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-backdrop" *ngIf="selectedAppointment" (click)="closeDetails()"></div>
+
+<div class="modal" *ngIf="selectedAppointment">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Foglalás részletei</h3>
+      <button class="modal-close" (click)="closeDetails()">&#215;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-row">
+        <span class="label">Név:</span>
+        <span class="value">{{ selectedAppointment.name }}</span>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Email:</span>
+        <span class="value">{{ selectedAppointment.email }}</span>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Telefon:</span>
+        <span class="value">{{ selectedAppointment.phone }}</span>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Szolgáltatás:</span>
+        <span class="value">{{ selectedAppointment.serviceLabel }}</span>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Szakember:</span>
+        <span class="value">{{ selectedAppointment.staffName }}</span>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Dátum:</span>
+        <span class="value">{{ selectedAppointment.date }}</span>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Idő:</span>
+        <span class="value">{{ selectedAppointment.time }}</span>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Módosítás:</span>
+        <span class="value">
+          <button class="secondary-btn" *ngIf="editingId !== selectedAppointment.id" (click)="startEdit(selectedAppointment)">
+            Időpont módosítása
+          </button>
+        </span>
+      </div>
+
+      <div class="edit-form" *ngIf="editingId === selectedAppointment.id">
+        <div class="edit-row">
+          <label>Dátum:</label>
+          <input type="date" [min]="minEditDate" [(ngModel)]="editDate" (change)="onEditDateChange(selectedAppointment)" />
+        </div>
+
+        <div class="edit-row">
+          <label>Szakember:</label>
+          <select [(ngModel)]="editStaffId" (change)="onEditStaffChange(selectedAppointment)">
+            <option [ngValue]="null">Nincs megadva</option>
+            <option *ngFor="let s of getEligibleStaff(selectedAppointment)" [ngValue]="s.id">{{ s.name }}</option>
+          </select>
+        </div>
+
+        <div class="edit-row">
+          <label>Idő:</label>
+          <ng-container *ngIf="editStaffId; else manualTime">
+            <select [(ngModel)]="editTime">
+              <option *ngFor="let t of editAvailableTimes" [value]="t">{{ t }}</option>
+            </select>
+            <div class="hint" *ngIf="!editAvailableTimes.length">Nincs szabad időpont.</div>
+          </ng-container>
+          <ng-template #manualTime>
+            <select [(ngModel)]="editTime">
+              <option *ngFor="let t of editAvailableTimes" [value]="t">{{ t }}</option>
+            </select>
+            <div class="hint" *ngIf="!editAvailableTimes.length">Nincs szabad időpont.</div>
+          </ng-template>
+        </div>
+
+        <div class="edit-actions">
+          <button class="secondary-btn" (click)="selectNextAvailableTime()">Következő szabad</button>
+          <button class="primary" (click)="saveEdit(selectedAppointment)">Mentés</button>
+          <button class="secondary-btn" (click)="cancelEdit()">Mégse</button>
+        </div>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Ár:</span>
+        <span class="value">
+          {{ selectedAppointment.price == null ? '-' : (selectedAppointment.price | currency:'HUF':'symbol':'1.0-0') }}
+        </span>
+      </div>
+
+      <div class="modal-row">
+        <span class="label">Státusz:</span>
+        <span class="value">{{ selectedAppointment.status }}</span>
+      </div>
+
+      <div class="modal-row" *ngIf="selectedAppointment.note">
+        <span class="label">Megjegyzés:</span>
+        <span class="value">{{ selectedAppointment.note }}</span>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="delete-btn" (click)="delete(selectedAppointment.id)">
+        Törlés
+      </button>
+      <button class="close-btn" (click)="closeDetails()">
+        Bezárás
+      </button>
+    </div>
+  </div>
+</div>

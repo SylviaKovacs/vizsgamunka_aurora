@@ -1,0 +1,121 @@
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-left">
+    <span class="top-item">
+      <span class="top-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16v12H4z"></path>
+          <path d="M4 7l8 6 8-6"></path>
+        </svg>
+      </span>
+      Email: info&#64;aurorabeauty.hu
+    </span>
+    <span class="top-item">
+      <span class="top-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.6 1.9l-2 2a16 16 0 0 0 6.4 6.4l2-2a2 2 0 0 1 1.9-.6l3 .7a2 2 0 0 1 1.7 2z"></path>
+        </svg>
+      </span>
+      Tel.: +36 30 132 4567
+    </span>
+    <span class="top-item">
+      <span class="top-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </span>
+      Cím: 1055 Budapest, Fő utca 1.
+    </span>
+  </div>
+
+  <div class="top-right">
+    <div class="search-icon-wrapper" (click)="runSearch(searchInput.value)" title="Keresés">
+      <span class="top-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+      </span>
+    </div>
+
+    <div class="search-input-wrapper">
+      <input #searchInput type="text" class="search-input" placeholder="Keresés..." (keydown.enter)="runSearch(searchInput.value)">
+    </div>
+
+    <ng-container *ngIf="isLoggedIn; else guestLinks">
+      <ng-container *ngIf="isAdmin; else userMenu">
+        <div class="admin-badge">
+          <div class="user-badge" title="Bejelentkezés">
+            <span class="user-avatar" aria-hidden="true"></span>
+            <span class="user-name">{{ userName }}</span>
+          </div>
+          <button type="button" class="logout-link" (click)="logout()">Kijelentkezés</button>
+        </div>
+      </ng-container>
+      <ng-template #userMenu>
+        <div class="user-menu" [class.open]="userMenuOpen">
+          <button class="user-badge" type="button" (click)="toggleUserMenu()">
+            <span class="user-avatar" aria-hidden="true"></span>
+            <span class="user-name">{{ userName }}</span>
+          </button>
+          <div class="user-dropdown">
+            <a routerLink="/main/account" (click)="closeUserMenu()">Adataim</a>
+
+            <a routerLink="/main/my-appointments" (click)="closeUserMenu()">Időpontjaim</a>
+            <button type="button" class="logout-btn" (click)="logout()">Kijelentkezés</button>
+          </div>
+        </div>
+      </ng-template>
+    </ng-container>
+    <ng-template #guestLinks>
+      <a routerLink="/main/login" class="login-link">Bejelentkezés</a>
+      <a routerLink="/main/register" class="login-link">Regisztráció</a>
+    </ng-template>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="top-header">
+  <div class="header-left">
+    <a routerLink="/main" class="logo-link" (click)="closeMenu()">
+      <img src="./assets/Copilot_20250614_113524-removebg-preview.png"
+           alt="Aurora Beauty"
+           class="aurora-logo">
+    </a>
+  </div>
+
+  <!-- HAMBURGER -->
+  <div class="hamburger" (click)="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="header-nav" [class.active]="menuOpen">
+    <div class="mobile-user" *ngIf="isLoggedIn">
+      <div class="mobile-user-badge">
+        <span class="user-avatar" aria-hidden="true"></span>
+        <span class="user-name">{{ userName }}</span>
+      </div>
+      <div class="mobile-user-links">
+        <a routerLink="/main/account" (click)="closeMenu()">Adataim</a>
+        <a routerLink="/main/my-appointments" (click)="closeMenu()">Időpontjaim</a>
+        <button type="button" class="logout-btn" (click)="logout()">Kijelentkezés</button>
+      </div>
+    </div>
+    <ul>
+      <ng-container *ngIf="!isLoggedIn">
+        <li class="mobile-only"><a routerLink="/main/login" (click)="closeMenu()">Bejelentkezés</a></li>
+        <li class="mobile-only"><a routerLink="/main/register" (click)="closeMenu()">Regisztráció</a></li>
+      </ng-container>
+      <li><a routerLink="/main" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Főoldal</a></li>
+      <li><a href="" (click)="scrollToServices($event)">Szolgáltatások</a></li>
+      <li><a routerLink="/main/arak" routerLinkActive="active-link" (click)="closeMenu()">Árak</a></li>
+      <li><a routerLink="/main/galeria" routerLinkActive="active-link" (click)="closeMenu()">Galéria</a></li>
+      <li><a routerLink="/main/team" routerLinkActive="active-link" (click)="closeMenu()">Munkatársaink</a></li>
+      <li><a routerLink="/main/contact" routerLinkActive="active-link" (click)="closeMenu()">Kapcsolat</a></li>
+      <li><a routerLink="/main/appointment" routerLinkActive="active-link" (click)="closeMenu()">Időpontfoglalás</a></li>
+    </ul>
+  </nav>
+
+</header>

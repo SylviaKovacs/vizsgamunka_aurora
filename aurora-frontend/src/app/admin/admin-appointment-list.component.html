@@ -1,0 +1,67 @@
+<div class="appointments-page">
+  <div class="header-row">
+    <h2>Időpontok kezelése</h2>
+  </div>
+
+  <div class="messages">
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <div class="success" *ngIf="success">{{ success }}</div>
+  </div>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Keresés név, szolgáltatás, szakember..."
+      [(ngModel)]="searchText"
+      (input)="applyFilters()"
+    />
+  </div>
+
+  <div *ngIf="loading">Betöltés...</div>
+
+  <table *ngIf="!loading && filteredAppointments.length" class="appointments-table">
+    <thead>
+      <tr>
+        <th>Vendég</th>
+        <th>Elérhetőség</th>
+        <th>Szolgáltatás</th>
+        <th>Szakember</th>
+        <th>Dátum</th>
+        <th>Időpont</th>
+        <th>Ár</th>
+        <th>Akciók</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of filteredAppointments">
+        <td>
+          <div class="strong">{{ a.name }}</div>
+          <div class="small">{{ a.email }}</div>
+          <div class="small">{{ a.phone }}</div>
+        </td>
+        <td>
+          <div class="small">{{ a.email }}</div>
+          <div class="small">{{ a.phone }}</div>
+        </td>
+        <td>
+          <div class="strong">{{ a.serviceLabel }}</div>
+        </td>
+        <td>
+          <div class="strong">{{ a.staffName }}</div>
+        </td>
+        <td>{{ a.date | date: 'yyyy. MMMM d.' }}</td>
+        <td>{{ a.time }}</td>
+        <td *ngIf="a.price">{{ a.price | currency:'HUF':'symbol':'1.0-0' }}</td>
+        <td *ngIf="!a.price">-</td>
+        <td>
+          <!-- Szerkesztés később ide jön -->
+          <button class="danger" (click)="delete(a)">Törlés</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !filteredAppointments.length">
+    Nincs megjeleníthető időpont.
+  </div>
+</div>

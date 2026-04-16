@@ -1,0 +1,96 @@
+.account-container {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 30px 25px;
+  background: #ffffff;
+  border: 1px solid #e6dada;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+  color: #915d5d;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.account-container h2 {
+  margin-bottom: 20px;
+  font-size: 1.6em;
+  color: #915d5d;
+  font-weight: bold;
+}
+
+mat-form-field.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.address-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+mat-form-field .mat-form-field-outline {
+  color: #915d5d !important;
+}
+
+mat-form-field.mat-form-field-appearance-outline .mat-form-field-outline-thick {
+  color: #915d5d !important;
+}
+
+mat-label {
+  color: #915d5d !important;
+}
+
+input.mat-input-element {
+  color: #915d5d;
+}
+
+.newsletter-box {
+  margin-top: 10px;
+  margin-bottom: 6px;
+  color: #915d5d;
+  font-weight: 500;
+}
+
+.newsletter-status {
+  margin: 0 0 12px;
+  font-size: 0.9em;
+  color: #915d5d;
+}
+
+button[type="submit"] {
+  background-color: #915d5d !important;
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #7a4c4c !important;
+}
+
+.error {
+  color: #c0392b;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.info {
+  color: #915d5d;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .account-container {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .address-grid {
+    grid-template-columns: 1fr;
+  }
+}

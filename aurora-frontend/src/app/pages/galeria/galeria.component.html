@@ -1,0 +1,40 @@
+<section class="galeria-wrapper">
+  <h1>Galéria</h1>
+  <p class="intro-text">
+    Válogatás a szalon hangulatából és szolgáltatásainkból.
+  </p>
+
+  <div class="filter-bar">
+    <button
+      class="filter-chip"
+      *ngFor="let category of categories"
+      (click)="setCategory(category)"
+      [class.active]="selectedCategory === category"
+      type="button"
+    >
+      {{ category }}
+    </button>
+  </div>
+
+  <div class="galeria-grid">
+    <button
+      class="galeria-item"
+      type="button"
+      *ngFor="let image of filteredImages; let i = index"
+      (click)="openImage(i)"
+      [ngClass]="image.area ? 'tile-' + image.area : ''"
+      aria-label="Kép nagyítás"
+    >
+      <img [src]="image.src" [alt]="image.alt" loading="lazy">
+    </button>
+  </div>
+</section>
+
+<div class="lightbox" *ngIf="selectedImage" (click)="closeImage()">
+  <div class="lightbox-content" (click)="$event.stopPropagation()">
+    <button class="lightbox-close" type="button" (click)="closeImage()">&times;</button>
+    <button class="lightbox-nav prev" type="button" (click)="prevImage()">&#8249;</button>
+    <img [src]="selectedImage.src" [alt]="selectedImage.alt">
+    <button class="lightbox-nav next" type="button" (click)="nextImage()">&#8250;</button>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+.payment-result {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+  font-family: var(--font-body);
+}
+
+.result-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 10px 24px rgba(145, 93, 93, 0.18);
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+}
+
+.result-card h1 {
+  color: #cda4aa;
+  margin: 0 0 12px;
+}
+
+.success {
+  color: #4a9c4a;
+  font-weight: 600;
+}
+
+.error {
+  color: #c25656;
+  font-weight: 600;
+}
+
+.info {
+  color: #915d5d;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: #915d5d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}

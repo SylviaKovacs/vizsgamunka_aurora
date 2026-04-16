@@ -1,0 +1,211 @@
+* {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.register-container {
+  max-width: 380px;
+  margin: 40px auto;
+  padding: 30px 25px;
+  background: #ffffff;
+  border: 1px solid #e6dada;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+  color: #915d5d;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.register-container h2 {
+  margin-bottom: 20px;
+  font-size: 1.6em;
+  color: #915d5d;
+  font-weight: bold;
+}
+
+mat-form-field.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+mat-form-field .mat-form-field-outline {
+  color: #915d5d !important;
+}
+
+mat-form-field.mat-form-field-appearance-outline .mat-form-field-outline-thick {
+  color: #915d5d !important;
+}
+
+mat-label {
+  color: #915d5d !important;
+}
+
+input.mat-input-element {
+  color: #915d5d;
+}
+
+.error {
+  color: #c0392b;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+button[type="submit"] {
+  background-color: #915d5d !important;
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #7a4c4c !important;
+}
+
+.register-container a {
+  color: #915d5d;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.register-container a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    margin: 20px;
+    padding: 20px;
+  }
+}
+
+.password-icon svg {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.strength-container {
+  margin-top: -10px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.strength-bar {
+  height: 6px;
+  border-radius: 4px;
+  transition: 0.3s ease;
+}
+
+.strength-bar.weak {
+  width: 33%;
+  background-color: #c0392b; 
+}
+
+.strength-bar.medium {
+  width: 66%;
+  background-color: #e67e22; 
+}
+
+.strength-bar.strong {
+  width: 100%;
+  background-color: #27ae60; 
+}
+
+.strength-text {
+  font-size: 0.85em;
+  margin-top: 4px;
+  color: #915d5d;
+  font-weight: bold;
+}
+.caps-warning {
+  color: #c0392b;
+  font-weight: bold;
+  margin-top: -8px;
+  margin-bottom: 10px;
+  font-size: 0.85em;
+}
+.register-success-snackbar {
+  background-color: #915d5d !important;
+  color: #fff !important;
+  font-weight: bold;
+  font-family: 'Open Sans', sans-serif;
+  border-radius: 4px;
+}
+.newsletter-box {
+  margin-top: 10px;
+  margin-bottom: 15px;
+  color: #915d5d;
+  font-weight: 500;
+}
+
+.social-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 10px;
+  color: #915d5d;
+  font-weight: bold;
+  font-size: 0.85em;
+}
+
+.social-divider::before,
+.social-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e6dada;
+}
+
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #cda4aa;
+  background: #fff;
+  color: #915d5d;
+  font-weight: bold;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+.social-btn:hover {
+  color: #000;
+  border-color: #915d5d;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.95em;
+  line-height: 1;
+  font-weight: bold;
+  border: 1px solid #cda4aa;
+  color: #915d5d;
+}
+
+.social-btn.facebook .social-icon {
+  background: #3b5998;
+  border-color: #3b5998;
+  color: #fff;
+  text-transform: lowercase;
+}

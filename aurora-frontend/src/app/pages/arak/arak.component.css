@@ -1,0 +1,107 @@
+.arak-wrapper {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 60px 20px;
+  text-align: center;
+  font-family: var(--font-body);
+}
+
+.arak-wrapper h1 {
+  font-size: 2.4em;
+  color: #cda4aa;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  color: #915d5d;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+.arak-table-wrapper {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(205, 164, 170, 0.25);
+  overflow-x: auto;
+}
+
+.arak-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.arak-table thead th {
+  background: #cda4aa;
+  color: #fff;
+  padding: 14px 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.9rem;
+}
+
+.arak-table tbody tr {
+  border-bottom: 1px solid rgba(205, 164, 170, 0.18);
+}
+
+.arak-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.arak-table td,
+.arak-table th {
+  padding: 12px 18px;
+  text-align: left;
+}
+
+
+.arak-table tbody tr:nth-child(odd):not(.group-row) {
+  background: rgba(205, 164, 170, 0.06);
+}
+
+.item-name {
+  color: #555;
+  font-size: 0.98rem;
+}
+
+.price {
+  color: #915d5d;
+  font-weight: bold;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.arak-table td.price {
+  width: 140px;
+  text-align: right;
+}
+
+.arak-table th:last-child {
+  text-align: right;
+}
+
+.group-row th {
+  background: rgba(205, 164, 170, 0.12);
+  color: #915d5d;
+  font-size: 1rem;
+  text-transform: none;
+  text-align: center;
+}
+
+.group-row th:last-child {
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .arak-wrapper {
+    padding: 50px 16px;
+  }
+  .arak-table thead th,
+  .arak-table td,
+  .arak-table th {
+    padding: 12px 12px;
+  }
+}

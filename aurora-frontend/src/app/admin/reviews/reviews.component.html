@@ -1,0 +1,21 @@
+<div class="admin-reviews">
+  <h2>Értékelések</h2>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <div class="review-list">
+    <div class="review-card" *ngFor="let r of reviews">
+      <div class="review-head">
+        <strong>{{ r.customerName }}</strong>
+        <span>{{ r.rating }} / 5</span>
+      </div>
+      <p class="review-meta">{{ r.serviceKey || '-' }} &middot; {{ r.status }}</p>
+      <p class="review-comment" *ngIf="r.comment">{{ r.comment }}</p>
+
+      <div class="review-actions">
+        <button type="button" (click)="setStatus(r, 'approved')">Jóváhagy</button>
+        <button type="button" (click)="setStatus(r, 'hidden')">Elrejt</button>
+        <button type="button" class="danger" (click)="removeReview(r)">Törlés</button>
+      </div>
+    </div>
+  </div>
+</div>

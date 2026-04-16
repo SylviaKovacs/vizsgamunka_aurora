@@ -1,0 +1,16 @@
+<div class="search-page">
+  <h1>Keresés</h1>
+  <p class="subtitle">Találatok erre: <strong>{{ query || '—' }}</strong></p>
+
+  <div class="results" *ngIf="results.length; else empty">
+    <a class="result-card" *ngFor="let item of results" [routerLink]="item.route">
+      <div class="result-title">{{ item.title }}</div>
+      <div class="result-desc">{{ item.description }}</div>
+      <div class="result-route">{{ item.route }}</div>
+    </a>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">Nincs találat.</div>
+  </ng-template>
+</div>

@@ -1,0 +1,13 @@
+<app-navbar></app-navbar>
+
+<!-- HERO kép – csak egyszer, minden aloldal felett -->
+<section class="hero-image" [class.hide-mobile]="isAuthRoute">
+  <img src="./assets/fokep.png" alt="Aurora Beauty fő kép">
+</section>
+
+<!-- Oldalak tartalma ide töltődik be -->
+<div class="page-container" [class.home-container]="isHomeRoute">
+  <router-outlet></router-outlet>
+</div>
+
+<app-footer></app-footer>

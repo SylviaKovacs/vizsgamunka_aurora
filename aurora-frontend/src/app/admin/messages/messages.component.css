@@ -1,0 +1,77 @@
+.messages-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+
+.info {
+  margin: 10px 0;
+  color: #666;
+}
+
+.error {
+  margin: 10px 0;
+  color: #c25656;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: top;
+}
+
+.message {
+  max-width: 360px;
+  white-space: pre-wrap;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: #eee;
+}
+
+.status.new {
+  background: #fff3cd;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+
+@media (max-width: 768px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

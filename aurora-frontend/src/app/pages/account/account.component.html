@@ -1,0 +1,66 @@
+<div class="account-container">
+  <h2>Adataim</h2>
+
+  <p *ngIf="isLoading" class="info">Betöltés...</p>
+
+  <form *ngIf="!isLoading && !errorMessage" [formGroup]="accountForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Név</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error *ngIf="accountForm.get('name')?.invalid">
+        A név kötelező!
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Telefonszám</mat-label>
+      <input matInput formControlName="phone" type="tel" />
+    </mat-form-field>
+
+    <div class="address-grid">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Irányítószám</mat-label>
+        <input matInput formControlName="addressZip" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Város</mat-label>
+        <input matInput formControlName="addressCity" />
+      </mat-form-field>
+    </div>
+
+    <div class="address-grid">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Utca</mat-label>
+        <input matInput formControlName="addressStreet" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Házszám</mat-label>
+        <input matInput formControlName="addressHouseNumber" />
+      </mat-form-field>
+    </div>
+
+    <mat-checkbox formControlName="newsletter" class="newsletter-box">
+      Feliratkozom a hírlevélre
+    </mat-checkbox>
+    <p class="newsletter-status">
+      {{
+        accountForm.get('newsletter')?.value
+          ? 'Hírlevél feliratkozás: aktív.'
+          : 'Hírlevél feliratkozás: inaktív.'
+      }}
+    </p>
+
+    <button type="submit" mat-raised-button [disabled]="accountForm.invalid">
+      Mentés
+    </button>
+
+  </form>
+
+</div>

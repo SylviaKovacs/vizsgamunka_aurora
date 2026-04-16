@@ -1,0 +1,60 @@
+<div class="login-container">
+  <h2>Bejelentkezés</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" autocomplete="on" novalidate>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" id="login-username" name="username" autocomplete="username" />
+      <mat-error *ngIf="loginForm.get('email')?.invalid">
+        Érvényes email címet adj meg!
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Jelszó</mat-label>
+      <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" id="login-password" name="password" autocomplete="current-password" />
+      <button mat-icon-button
+              matSuffix
+              type="button"
+              aria-label="Toggle password visibility"
+              (click)="hidePassword = !hidePassword">
+        <span class="password-icon" [innerHTML]="hidePassword ? eyeClosed : eyeOpen"></span>
+      </button>
+      <mat-error *ngIf="loginForm.get('password')?.invalid">
+        A jelszó kötelező!
+      </mat-error>
+    </mat-form-field>
+
+    <mat-checkbox class="remember-me" formControlName="rememberMe">
+      Maradok bejelentkezve
+    </mat-checkbox>
+
+    <div class="social-divider">
+      <span>Vagy</span>
+    </div>
+
+    <div class="social-buttons">
+      <button type="button" class="social-btn google" (click)="loginWithProvider('google')">
+        <span class="social-icon" aria-hidden="true">G</span>
+        Google fiókkal
+      </button>
+      <button type="button" class="social-btn facebook" (click)="loginWithProvider('facebook')">
+        <span class="social-icon" aria-hidden="true">f</span>
+        Facebook fiókkal
+      </button>
+    </div>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="submitting" (click)="onSubmit()">
+      Bejelentkezés
+    </button>
+  </form>
+
+
+<p>
+  Nincs fiókod?
+  <a routerLink="/main/register" class="register-link">Regisztrálj itt!</a>
+</p>
+<p class="forgot-link">
+  <a routerLink="/main/forgot-password">Elfelejtetted a jelszavad?</a>
+</p>
+</div>

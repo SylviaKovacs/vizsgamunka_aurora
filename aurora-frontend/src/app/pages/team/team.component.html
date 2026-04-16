@@ -1,0 +1,41 @@
+<section class="team-hero">
+  <h1>Ismerd meg csapatunkat</h1>
+  <p>
+    Szépségszalonunk szakértői azért dolgoznak, hogy minden vendégünk ragyogva távozzon.
+    Ismerd meg kollégáinkat, akik szenvedéllyel és profizmussal gondoskodnak rólad!
+  </p>
+</section>
+
+<section class="team-slider">
+  <div
+    class="slide"
+    *ngFor="let member of team; let i = index"
+    [class.active]="i === currentIndex"
+  >
+    <div class="content">
+      <div class="image-wrapper">
+        <img [src]="member.image" [alt]="member.name" />
+      </div>
+
+      <div class="text">
+        <h2>{{ member.name }}</h2>
+        <h3>{{ member.role }}</h3>
+        <div class="tag-list" *ngIf="member.tags?.length">
+          <span class="tag" *ngFor="let tag of member.tags">{{ tag }}</span>
+        </div>
+        <p>{{ member.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="nav prev" type="button" (click)="prevSlide()">&#8249;</button>
+  <button class="nav next" type="button" (click)="nextSlide()">&#8250;</button>
+  <div class="dots">
+    <span
+      *ngFor="let member of team; let i = index"
+      [class.active]="i === currentIndex"
+      (click)="currentIndex = i"
+    ></span>
+  </div>
+  <a class="book-btn" routerLink="/main/appointment">Időpontfoglalás</a>
+</section>

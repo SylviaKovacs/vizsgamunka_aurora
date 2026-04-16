@@ -1,0 +1,67 @@
+<div class="contact-wrapper">
+  <h1>Kapcsolat</h1>
+  <p class="intro-text">
+    Vedd fel velünk a kapcsolatot az alábbi elérhetőségeken, vagy írj nekünk üzenetet!
+  </p>
+
+  <div class="contact-grid">
+    <div class="contact-box">
+      <h2>Elérhetőségek</h2>
+      <p><strong>Telefon:</strong> +36 30 123 4567</p>
+      <p><strong>Email:</strong> info&#64;aurorabeauty.hu</p>
+      <p><strong>Cím:</strong> 1055 Budapest, Fő utca 1.</p>
+    </div>
+
+    <div class="contact-box">
+      <h2>Nyitvatartás</h2>
+      <p>Hétfő &ndash; Péntek: 9:00 &ndash; 18:00</p>
+      <p>Szombat: 10:00 &ndash; 15:00</p>
+      <p>Vasárnap: Zárva</p>
+    </div>
+  </div>
+
+  <div class="contact-cta">
+    <div>
+      <h2>Gyors kapcsolat</h2>
+      <p>Ha kérdésed van, hívj minket vagy írj &ndash; gyorsan válaszolunk.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="tel:+36301234567">Hívás</a>
+      <a class="cta-btn ghost" href="mailto:info@aurorabeauty.hu">Email</a>
+    </div>
+  </div>
+
+  <div class="map-box">
+    <div class="map-head">
+      <h2>Megtalálsz minket</h2>
+      <p>1055 Budapest, Fő utca 1.</p>
+    </div>
+    <div class="map-frame">
+      <iframe
+        title="Aurora Beauty térkép"
+        src="https://maps.google.com/maps?q=1055%20Budapest%2C%20F%C5%91%20utca%201.&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <h2>Írj nekünk üzenetet</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <input type="text" placeholder="Név" formControlName="name">
+      <div class="field-error" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+        Név megadása kötelező (min. 2 karakter).
+      </div>
+      <input type="email" placeholder="Email" formControlName="email">
+      <div class="field-error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+        Érvényes email cím szükséges.
+      </div>
+      <textarea placeholder="Üzenet" formControlName="message"></textarea>
+      <div class="field-error" *ngIf="form.get('message')?.touched && form.get('message')?.invalid">
+        Üzenet megadása kötelező (min. 5 karakter).
+      </div>
+      <button type="submit">Küldés</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<section class="newsletter-shell">
+  <div class="newsletter-inner">
+    <div class="newsletter-copy">
+      <span class="newsletter-badge">Aurora insiders</span>
+      <h2>Iratkozz fel a hírlevelünkre</h2>
+      <p>
+        Legyél az első, aki értesül az új szolgáltatásokról, szezonális
+        akciókról és exkluzív időpontokról.
+      </p>
+      <div class="newsletter-points">
+        <div class="point">
+          <span class="dot"></span>
+          <span>Előfoglalási lehetőségek</span>
+        </div>
+        <div class="point">
+          <span class="dot"></span>
+          <span>Kiemelt kedvezmények</span>
+        </div>
+        <div class="point">
+          <span class="dot"></span>
+          <span>Szalon tippek és inspirációk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="newsletter-card">
+      <h3>Csatlakozom</h3>
+      <p class="card-subtitle">Havonta 1-2 levél, bármikor leiratkozhatsz.</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="newsletter-form" novalidate>
+        <div class="input-wrap">
+          <input type="email" formControlName="email" placeholder="Email címed*" />
+          <button type="submit" [disabled]="sending">{{ sending ? 'Küldés...' : 'Feliratkozom' }}</button>
+        </div>
+      </form>
+
+      <p class="field-error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+        Adj meg egy érvényes email címet.
+      </p>
+      <p class="success" *ngIf="success">{{ success }}</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <p class="fineprint">
+        Adataidat bizalmasan kezeljük, és csak az Aurora hírlevelekhez használjuk.
+      </p>
+    </div>
+  </div>
+</section>

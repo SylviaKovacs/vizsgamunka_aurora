@@ -1,0 +1,124 @@
+<div class="staff-page">
+  <div class="header-row">
+    <h2>Szakemberek kezelése</h2>
+    <button class="primary" (click)="startCreate()">+ Új szakember</button>
+  </div>
+
+  <div class="messages">
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <div class="success" *ngIf="success">{{ success }}</div>
+  </div>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Keresés név vagy szerep alapján..."
+      [(ngModel)]="searchText"
+      (input)="applyFilters()"
+    />
+
+    <select [(ngModel)]="filterRole" (change)="applyFilters()">
+      <option value="">Összes szerep</option>
+      <option *ngFor="let role of uniqueRoles" [value]="role">
+        {{ role }}
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="loading">Betöltés...</div>
+
+  <table *ngIf="!loading && filteredStaff.length" class="staff-table">
+    <thead>
+      <tr>
+        <th>Név</th>
+        <th>Szerep</th>
+        <th>Szolgáltatások</th>
+        <th>Email</th>
+        <th>Jogosultság</th>
+        <th>Aktív</th>
+        <th>Kép</th>
+        <th>Akciók</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of filteredStaff">
+        <td>{{ s.name }}</td>
+        <td>{{ s.role }}</td>
+
+        <td>
+          {{ isArray(s.services) ? s.services.join(', ') : s.services }}
+        </td>
+
+        <td>
+          <span [class.missing]="!s.user?.email && !s.userEmail">
+            {{ s.user?.email || s.userEmail || 'Nincs megadva' }}
+          </span>
+        </td>
+        <td>{{ s.user?.role || 'staff' }}</td>
+
+        <td>{{ s.active ? 'Igen' : 'Nem' }}</td>
+
+        <td>
+          <img *ngIf="s.image" [src]="s.image" alt="{{ s.name }}" class="avatar" />
+        </td>
+
+        <td>
+          <button (click)="startEdit(s)">Szerkesztés</button>
+          <button class="danger" (click)="delete(s)">Törlés</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !filteredStaff.length">
+    Nincs megjeleníthető szakember.
+  </div>
+
+  <div class="edit-panel" *ngIf="editMode">
+    <h3 *ngIf="editMode === 'create'">Új szakember</h3>
+    <h3 *ngIf="editMode === 'edit'">Szakember szerkesztése</h3>
+
+    <label>
+      Név:
+      <input type="text" [(ngModel)]="formName" />
+    </label>
+
+    <label>
+      Szerep (pl. fodrász, kozmetikus):
+      <input type="text" [(ngModel)]="formRole" />
+    </label>
+
+    <label>
+      Szolgáltatások (vesszővel elválasztva):
+      <input type="text" [(ngModel)]="formServicesText" />
+    </label>
+
+    <label>
+      Kép URL:
+      <input type="text" [(ngModel)]="formImage" />
+    </label>
+
+    <label>
+      Kapcsolt felhasználó email:
+      <input type="text" [(ngModel)]="formUserEmail" />
+    </label>
+
+    <label>
+      Jogosultság:
+      <select [(ngModel)]="formUserRole">
+        <option value="staff">staff</option>
+        <option value="admin">admin</option>
+      </select>
+    </label>
+
+    <label class="inline">
+      <input type="checkbox" [(ngModel)]="formActive" />
+      Aktív
+    </label>
+
+    <div class="buttons">
+      <button class="primary" (click)="save()">Mentés</button>
+      <button (click)="cancelEdit()">Mégse</button>
+    </div>
+  </div>
+</div>

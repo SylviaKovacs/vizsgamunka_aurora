@@ -1,0 +1,80 @@
+<div class="admin-coupons">
+  <h2>Kuponok</h2>
+
+  <div class="coupon-form">
+    <h3>Új kupon</h3>
+    <div class="form-grid">
+      <label>
+        Kód
+        <input type="text" [(ngModel)]="form.code" placeholder="PL. AURORA10" />
+      </label>
+      <label>
+        Típus
+        <select [(ngModel)]="form.type">
+          <option value="percent">Százalék</option>
+          <option value="fixed">Fix összeg</option>
+        </select>
+      </label>
+      <label>
+        Érték
+        <input type="number" [(ngModel)]="form.amount" min="1" />
+      </label>
+      <label>
+        Aktív
+        <input type="checkbox" [(ngModel)]="form.active" />
+      </label>
+      <label>
+        Kezdet
+        <input type="date" [(ngModel)]="form.startDate" />
+      </label>
+      <label>
+        Vége
+        <input type="date" [(ngModel)]="form.endDate" />
+      </label>
+      <label>
+        Limit
+        <input type="number" [(ngModel)]="form.usageLimit" min="0" />
+      </label>
+      <label>
+        Minimum összeg
+        <input type="number" [(ngModel)]="form.minSpend" min="0" />
+      </label>
+      <label>
+        Max kedvezmény
+        <input type="number" [(ngModel)]="form.maxDiscount" min="0" />
+      </label>
+    </div>
+    <button type="button" (click)="createCoupon()">Létrehozás</button>
+    <p class="success" *ngIf="success">{{ success }}</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </div>
+
+  <div class="coupon-list">
+    <h3>Aktuális kuponok</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Kód</th>
+          <th>Típus</th>
+          <th>Érték</th>
+          <th>Aktív</th>
+          <th>Felhasználás</th>
+          <th>Művelet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of coupons">
+          <td>{{ c.code }}</td>
+          <td>{{ c.type }}</td>
+          <td>{{ c.amount }}</td>
+          <td>{{ c.active ? 'Igen' : 'Nem' }}</td>
+          <td>{{ c.usageCount }} / {{ c.usageLimit ?? '-' }}</td>
+          <td>
+            <button type="button" (click)="toggleActive(c)">{{ c.active ? 'Kikapcs' : 'Bekapcs' }}</button>
+            <button type="button" class="danger" (click)="removeCoupon(c)">Törlés</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

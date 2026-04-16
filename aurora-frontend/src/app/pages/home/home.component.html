@@ -1,0 +1,173 @@
+<div class="home-surface">
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="section-inner">
+      <h1>Üdvözlünk szépségszalonunkban!</h1>
+      <p>
+        Fodrászat, kozmetika, műköröm, szempillaépítés, sminktetoválás és masszázs &ndash; minden egy helyen, hogy tökéletesen érezd magad.
+        Szakértő csapatunk segít abban, hogy magabiztosan ragyogj. Fedezd fel szolgáltatásainkat, és engedd meg, hogy gondoskodjunk rólad!
+      </p>
+    </div>
+  </section>
+
+<!-- SZOLGALTATASOK -->
+  <section class="home-section services" id="services">
+  <div class="section-head">
+    <h2>Szolgáltatások</h2>
+    <p>Válassz a hat terület közül, és nézd meg a részleteket.</p>
+  </div>
+  <div class="section-inner">
+    <div class="row">
+      <div class="box">
+        <a routerLink="/main/fodraszat">
+          <img src="./assets/Fodraszat.png" alt="Fodrászat">
+          <span class="service-cta">További részletek</span>
+        </a>
+      </div>
+      <div class="box">
+        <a routerLink="/main/kozmetika">
+          <img src="./assets/Kozmetika.png" alt="Kozmetika">
+          <span class="service-cta">További részletek</span>
+        </a>
+      </div>
+      <div class="box">
+        <a routerLink="/main/mukorom">
+          <img src="./assets/Mukorom.png" alt="Műköröm">
+          <span class="service-cta">További részletek</span>
+        </a>
+      </div>
+      <div class="box">
+        <a routerLink="/main/szempilla">
+          <img src="./assets/Muszempilla.png" alt="Szempilla">
+          <span class="service-cta">További részletek</span>
+        </a>
+      </div>
+      <div class="box">
+        <a routerLink="/main/sminktetovalas">
+          <img src="./assets/Sminktetovalas.png" alt="Sminktetoválás">
+          <span class="service-cta">További részletek</span>
+        </a>
+      </div>
+      <div class="box">
+        <a routerLink="/main/masszazs">
+          <img src="./assets/Masszazs.png" alt="Masszázs">
+          <span class="service-cta">További részletek</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  </section>
+
+<!-- STATISZTIKAK -->
+  <section class="home-section stats">
+  <div class="stats-inner section-inner">
+    <div class="stats-text">
+      <h2>Rád szabva, végig profin</h2>
+      <p>
+        A legjobb eredményt nem a véletlen hozza. Rendszerben dolgozunk,
+        időre érkezünk, és minden vendégre külön figyelmet adunk.
+      </p>
+      <a class="stats-cta" routerLink="/main/appointment">Időpontfoglalás</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-pill">
+        <span class="stat-number">7</span>
+        <span class="stat-label">szakember</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-number">10+ év</span>
+        <span class="stat-label">tapasztalat</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">önbizalom</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">ragyogás</span>
+      </div>
+    </div>
+  </div>
+  </section>
+
+<!-- ROLUNK IRTAK -->
+  <section class="home-section testimonials">
+  <div class="section-head">
+    <h2>Rólunk írták</h2>
+    <p>Valódi vendégektől &ndash; valódi vélemények.</p>
+  </div>
+  <div class="testimonials-row section-inner">
+    <article class="testimonial-quote" *ngFor="let r of displayReviews">
+      <p class="handwritten-highlight">&quot;{{ r.quote }}&quot;</p>
+      <span>&ndash; {{ r.name }} &ndash;</span>
+    </article>
+  </div>
+</section>
+
+<!-- MINI GALERIA -->
+  <section class="home-section mini-gallery">
+  <div class="section-head">
+    <h2>Kulisszák mögött</h2>
+    <p>Apró pillanatok, amikből a nagy élmény összeáll.</p>
+  </div>
+  <div class="gallery-strip section-inner">
+    <div class="gallery-item">
+      <img src="./assets/hangulat.png" alt="Szalon hangulat">
+      <span>Hangulat</span>
+    </div>
+    <div class="gallery-item">
+      <img src="./assets/arckezeles.png" alt="Arckezelés">
+      <span>Arckezelés</span>
+    </div>
+    <div class="gallery-item">
+      <img src="./assets/manikur.png" alt="Manikűr">
+      <span>Manikűr</span>
+    </div>
+    <div class="gallery-item">
+      <img src="./assets/szempilla1.jpg" alt="Szempilla">
+      <span>Szempilla</span>
+    </div>
+    <div class="gallery-item">
+      <img src="./assets/sminkteto.jpg" alt="Sminktetoválás">
+      <span>Sminktetoválás</span>
+    </div>
+    <div class="gallery-item">
+      <img src="./assets/relax.png" alt="Masszázs">
+      <span>Relax</span>
+    </div>
+  </div>
+  </section>
+
+<!-- SZALON IGERET -->
+  <section class="home-section promise">
+  <div class="section-head">
+    <h2>Szalon ígéret</h2>
+    <p>Nyugodt ritmus, kiszámítható idő és igényes végeredmény.</p>
+  </div>
+  <div class="promise-body section-inner">
+    <div class="promise-quote">
+      <p>Az időpont nem csak szolgáltatás, hanem egy kis szünet, ami rólad szól.</p>
+      <span>Ez az Aurora ígérete</span>
+    </div>
+    <div class="promise-list">
+      <div class="promise-line">
+        <h3>Személyre szabott stílus</h3>
+        <p>Minden vendégnek más az ideális megoldás &ndash; mi ehhez igazítunk.</p>
+      </div>
+      <div class="promise-line">
+        <h3>Pontos időpontok</h3>
+        <p>Tervezz előre, mi pedig tartjuk az időt és a ritmust.</p>
+      </div>
+      <div class="promise-line">
+        <h3>Prémium minőség</h3>
+        <p>Minőségi anyagok, tapasztalt kezek, tartós eredmény.</p>
+      </div>
+    </div>
+  </div>
+  </section>
+
+<!-- HIRLEVEL -->
+  <section class="newsletter">
+    <app-newsletter></app-newsletter>
+  </section>
+</div>

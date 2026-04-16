@@ -1,0 +1,374 @@
+﻿<div class="appointment-wrapper">
+  
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="progressPercent"></div>
+    </div>
+    <div class="progress-steps">
+      <div
+        class="progress-step"
+        *ngFor="let s of steps; let i = index"
+        [class.active]="i + 1 <= currentStepIndex"
+      >
+        <div class="step-icon" aria-hidden="true">
+          <ng-container [ngSwitch]="s.key">
+            <svg *ngSwitchCase="'category'" viewBox="0 0 24 24">
+              <path d="M4 6h7v7H4V6zm0 9h7v7H4v-7zm9-9h7v7h-7V6zm0 9h7v7h-7v-7z"/>
+            </svg>
+            <svg *ngSwitchCase="'service'" viewBox="0 0 24 24">
+              <path d="M4 4h6l1 2h9v2h-1l-2 6H9L7 8H4V4zm6.5 12h6.5v2h-6.5v-2z"/>
+            </svg>
+            <svg *ngSwitchCase="'staff'" viewBox="0 0 24 24">
+              <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+            </svg>
+            <svg *ngSwitchCase="'date'" viewBox="0 0 24 24">
+              <path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm12 6H5v12h14V8z"/>
+            </svg>
+            <svg *ngSwitchCase="'time'" viewBox="0 0 24 24">
+              <path d="M12 4a8 8 0 1 0 8 8 8 8 0 0 0-8-8zm1 4v4.5l3 1.8-.8 1.3L11 13V8z"/>
+            </svg>
+            <svg *ngSwitchDefault viewBox="0 0 24 24">
+              <path d="M9.5 16.2 5.3 12l1.4-1.4 2.8 2.8L17.3 5.6l1.4 1.4z"/>
+            </svg>
+          </ng-container>
+        </div>
+        <div class="step-text">{{ s.label }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="selection-bar"
+    *ngIf="selectedCategory || form.value.service || selectedStaff || form.value.date || form.value.time"
+  >
+    <div class="selection-items">
+      <span class="selection-pill" *ngIf="selectedCategory">
+        Kategória: <strong>{{ selectedCategory }}</strong>
+      </span>
+      <span class="selection-pill" *ngIf="form.value.service">
+        Szolgáltatás: <strong>{{ getSelectedService()?.label }}</strong>
+      </span>
+      <span class="selection-pill" *ngIf="selectedStaff">
+        Szakember: <strong>{{ selectedStaff.name }}</strong>
+      </span>
+      <span class="selection-pill" *ngIf="form.value.date">
+        Dátum: <strong>{{ formatHungarianDate(form.value.date) }}</strong>
+      </span>
+      <span class="selection-pill" *ngIf="form.value.time">
+        Időpont: <strong>{{ form.value.time }}</strong>
+      </span>
+    </div>
+  </div>
+
+  <!-- STEP 1: Service category -->
+  <section *ngIf="!selectedCategory" class="step step-categories">
+    <div class="step-shell">
+      <div class="category-hero">
+        <div class="category-hero-text">
+          <h2>Válassz kategóriát</h2>
+          <p class="step-subtitle">Találd meg, mi illik a legjobban az aktuális hangulatodhoz.</p>
+        </div>
+        <div class="category-hero-card">
+          <span>Gyors indulás</span>
+          <p>Válassz kategóriát, majd pár lépésen belül lefoglalhatod az időpontod.</p>
+        </div>
+      </div>
+
+      <div class="category-grid">
+        <button
+          class="category-card"
+          *ngFor="let group of serviceGroups"
+          (click)="selectedCategory = group.name"
+        >
+          <div class="category-image">
+            <img [src]="group.image" [alt]="group.name" />
+            <div class="category-image-overlay"></div>
+            <div class="category-image-label">{{ group.name }}</div>
+          </div>
+          <div class="category-card-body">
+            <div class="category-card-top">
+              <span class="category-pill">Aurora</span>
+              <span class="category-arrow">&rarr;</span>
+            </div>
+            <div class="category-title">{{ group.name }}</div>
+            <div class="category-desc">{{ group.description }}</div>
+            <div class="category-cta">Megnyitás</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: Services in category -->
+  <section *ngIf="selectedCategory && !form.value.service" class="step step-services">
+    <div class="step-shell">
+      <div class="step-header">
+        <p class="step-label">02 &middot; Szolgáltatás</p>
+        <h2>{{ selectedCategory }}</h2>
+        <p class="step-subtitle">Válaszd ki a konkrét szolgáltatást</p>
+      </div>
+
+      <div class="service-cards">
+        <button
+          class="service-card"
+          *ngFor="let service of servicesForSelectedCategory"
+          (click)="selectService(service.key)"
+          [class.selected]="form.value.service === service.key"
+        >
+          <div>
+            <div class="service-label">{{ service.label }}</div>
+            <div class="service-meta">{{ service.duration }} perc &bull; {{ service.price }} Ft</div>
+            <span class="service-selected" *ngIf="form.value.service === service.key">Kiválasztva</span>
+          </div>
+          <span class="service-arrow">&rarr;</span>
+        </button>
+      </div>
+
+      <button class="back-btn" (click)="selectedCategory = null">Vissza</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: Staff -->
+  <section *ngIf="form.value.service && !selectedStaff" class="step step-staff">
+    <div class="step-shell">
+      <div class="step-header">
+        <p class="step-label">03 &middot; Szakember</p>
+        <h2>Válassz szakembert</h2>
+        <p class="step-subtitle">Kihez szeretnél menni?</p>
+      </div>
+
+      <div class="staff-grid">
+        <p class="staff-fallback" *ngIf="showAllStaffFallback">
+          Nincs közvetlen szakember hozzárendelés ehhez a szolgáltatáshoz, ezért az összes aktív szakembert látod.
+        </p>
+        <p class="staff-empty" *ngIf="!showAllStaffFallback && staffForSelectedService.length === 0">
+          Jelenleg nincs elérhető szakember ehhez a szolgáltatáshoz.
+        </p>
+        <button
+          class="staff-card"
+          *ngFor="let staff of staffForSelectedService"
+          (click)="selectStaff(staff)"
+          [class.selected]="selectedStaffId === staff.id"
+        >
+          <div class="staff-image">
+            <img [src]="staff.image" alt="{{ staff.name }}" />
+            <div class="staff-overlay"></div>
+            <span class="staff-selected" *ngIf="selectedStaffId === staff.id">Kiválasztva</span>
+          </div>
+          <div class="staff-info">
+            <div class="staff-name">{{ staff.name }}</div>
+            <div class="staff-role">{{ staff.role }}</div>
+          </div>
+        </button>
+      </div>
+
+      <button class="back-btn" (click)="form.get('service')?.setValue(''); selectedCategory = null">
+        Vissza
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 4: Date -->
+  <section *ngIf="form.value.service && selectedStaff && !form.value.date" class="step step-date">
+    <div class="step-shell">
+      <div class="step-header">
+        <p class="step-label">04 &middot; Dátum</p>
+        <h2>Válassz dátumot</h2>
+        <p class="step-subtitle">Válaszd ki a számodra megfelelő napot.</p>
+      </div>
+
+      <div class="step-context">
+        <span>{{ getSelectedService()?.label }}</span>
+        <span>&middot;</span>
+        <span>{{ selectedStaff.name }}</span>
+      </div>
+
+      <div class="week-header">
+        <button class="week-nav" (click)="prevWeek()">&lt;</button>
+
+        <div class="week-title">
+          {{ currentWeekStart.getFullYear() }}. {{ getHungarianMonth(currentWeekStart) }}
+        </div>
+
+        <button class="week-nav" (click)="nextWeek()">&gt;</button>
+      </div>
+
+      <div class="week-grid">
+        <div class="day-wrapper" *ngFor="let day of weekDays">
+          <button
+            class="day-card"
+            [class.today]="day.isToday"
+            [class.disabled]="day.isFullyBooked"
+            [class.selected]="form.value.date === day.value"
+            [disabled]="day.isFullyBooked"
+            (click)="
+              !day.isFullyBooked && form.get('date')?.setValue(day.value);
+              !day.isFullyBooked && updateAvailableTimes()
+            "
+          >
+            {{ day.label }}
+          </button>
+
+          <div class="day-tag" *ngIf="day.isToday">Ma</div>
+          <div class="day-selected" *ngIf="form.value.date === day.value">Kiválasztva</div>
+        </div>
+      </div>
+
+      <button class="back-btn" (click)="selectedStaff = null">Vissza</button>
+    </div>
+  </section>
+
+  <!-- STEP 5: Time -->
+  <section *ngIf="form.value.date && selectedStaff && !form.value.time" class="step step-times">
+    <div class="step-shell">
+      <div class="step-header">
+        <p class="step-label">05 &middot; Időpont</p>
+        <h2>Válassz időpontot</h2>
+        <p class="step-subtitle">A szabad időpontok automatikusan frissülnek.</p>
+      </div>
+
+      <div class="step-context">
+        <span>{{ formatHungarianDate(form.value.date) }}</span>
+        <span>&middot;</span>
+        <span>{{ selectedStaff.name }}</span>
+      </div>
+
+      <div class="times-grid">
+        <button
+          class="time-btn"
+          *ngFor="let t of availableTimes"
+          (click)="form.get('time')?.setValue(t)"
+          [class.selected]="form.value.time === t"
+        >
+          {{ t }}
+        </button>
+      </div>
+
+      <button class="back-btn" (click)="form.get('date')?.setValue('')">Vissza</button>
+    </div>
+  </section>
+
+  <!-- STEP 6: Summary + Details -->
+  <section *ngIf="form.value.time" class="step step-details">
+    <div class="step-shell">
+      <div class="step-header">
+        <p class="step-label">06 &middot; Összegzés</p>
+        <h2>Foglalás összegzése</h2>
+        <p class="step-subtitle">Nézd át, majd erősítsd meg a foglalást.</p>
+      </div>
+
+      <div class="summary-card">
+
+        <div class="summary-row">
+          <span>Szolgáltatás:</span>
+          <strong>{{ getSelectedService()?.label }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Időtartam:</span>
+          <strong>{{ getSelectedService()?.duration }} perc</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Ár:</span>
+          <strong>{{ displayPrice }} Ft</strong>
+        </div>
+
+        <div class="summary-row" *ngIf="discountAmount > 0">
+          <span>Kedvezmény:</span>
+          <strong>-{{ discountAmount }} Ft</strong>
+        </div>
+
+        <div class="summary-row" *ngIf="discountAmount > 0">
+          <span>Végösszeg:</span>
+          <strong>{{ computedFinalPrice }} Ft</strong>
+        </div>
+
+        <div class="summary-row staff-summary" *ngIf="selectedStaff">
+          <img [src]="selectedStaff.image" alt="{{ selectedStaff.name }}" />
+          <div>
+            <span>Szakember:</span>
+            <strong>{{ selectedStaff.name }} &ndash; {{ selectedStaff.role }}</strong>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span>Dátum:</span>
+          <strong>{{ formatHungarianDate(form.value.date) }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Időpont:</span>
+          <strong>{{ form.value.time }}</strong>
+        </div>
+      </div>
+
+      <div class="summary-card coupon-card">
+        <div class="coupon-row">
+          <label>Kuponkód</label>
+          <div class="coupon-input">
+            <input type="text" [(ngModel)]="couponCode" placeholder="Pl. AURORA10" />
+            <button type="button" (click)="applyCoupon()">Alkalmaz</button>
+          </div>
+          <p class="coupon-success" *ngIf="couponMessage">{{ couponMessage }}</p>
+          <p class="coupon-error" *ngIf="couponError">{{ couponError }}</p>
+        </div>
+      </div>
+
+      <div class="summary-card payment-card">
+        <div class="payment-row">
+          <label>Fizetés módja</label>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="paymentOption" [(ngModel)]="paymentOption" value="onsite" />
+              Fizetés a helyszínen
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentOption" [(ngModel)]="paymentOption" value="online_deposit" />
+              Online előleg (50%) ({{ depositAmount || 0 }} Ft)
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentOption" [(ngModel)]="paymentOption" value="online_full" />
+              Online teljes összeg ({{ computedFinalPrice }} Ft)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <ng-container *ngIf="!isLoggedIn">
+          <h2>Foglalási adatok</h2>
+
+          <div class="form-row">
+            <label>Név</label>
+            <input type="text" formControlName="name" />
+          </div>
+
+          <div class="form-row">
+            <label>Email</label>
+            <input type="email" formControlName="email" />
+          </div>
+
+          <div class="form-row">
+            <label>Telefon</label>
+            <input type="text" formControlName="phone" />
+          </div>
+        </ng-container>
+
+        <p class="error" *ngIf="error">{{ error }}</p>
+        <p class="success" *ngIf="success">{{ success }}</p>
+
+        <button type="submit" class="submit-btn" [disabled]="submitting">
+          {{ submitting ? 'Foglalás folyamatban...' : 'Időpontfoglalás' }}
+        </button>
+
+      </form>
+
+      <button class="back-btn" (click)="form.get('time')?.setValue('')">Vissza</button>
+    </div>
+  </section>
+
+</div>
+
+
+

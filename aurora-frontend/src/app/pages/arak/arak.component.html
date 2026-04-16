@@ -1,0 +1,22 @@
+<section class="arak-wrapper">
+  <h1>Árak</h1>
+  <div class="arak-table-wrapper">
+    <table class="arak-table">
+      <thead>
+        <tr>
+          <th>Szolgáltatás</th>
+          <th>Ár</th>
+        </tr>
+      </thead>
+      <tbody *ngFor="let group of groups">
+        <tr class="group-row">
+          <th colspan="2">{{ group.title }}</th>
+        </tr>
+        <tr *ngFor="let item of group.items">
+          <td class="item-name">{{ item.name }}</td>
+          <td class="price">{{ item.price }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

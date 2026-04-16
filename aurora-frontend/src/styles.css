@@ -1,0 +1,604 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import 'sweetalert2/dist/sweetalert2.min.css';
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
+
+:root {
+  --aurora-primary: #915d5d;
+  --aurora-primary-dark: #7a4b4b;
+  --aurora-accent: #cda4aa;
+  --aurora-text: #4b2e2e;
+  --aurora-text-muted: #5d4a4a;
+  --aurora-success: #4f8b62;
+  --aurora-success-soft: #8bbf9a;
+  --aurora-danger: #e53935;
+  --aurora-danger-dark: #c62828;
+  --aurora-bg: #fbf6f7;
+  --aurora-bg-2: #f6ecef;
+  --aurora-surface: #ffffff;
+  --aurora-border: rgba(205, 164, 170, 0.22);
+  --aurora-shadow: 0 16px 40px rgba(105, 69, 69, 0.14);
+  --aurora-shadow-soft: 0 10px 26px rgba(105, 69, 69, 0.12);
+  --aurora-radius-lg: 22px;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  line-height: 1.5;
+  font-family: var(--font-body);
+  color: var(--aurora-text);
+  background: radial-gradient(circle at top, var(--aurora-bg) 0%, #fff 60%);
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+/* Admin button system */
+.admin-layout .content button,
+.admin-container button,
+.appointments-page button,
+.messages-page button,
+.newsletter-page button,
+.reports-page button,
+.admin-coupons button,
+.admin-reviews button,
+.staff-page button,
+.users-page button,
+.admin-container .btn,
+.appointments-page .btn,
+.messages-page .btn,
+.newsletter-page .btn,
+.reports-page .btn,
+.admin-coupons .btn,
+.admin-reviews .btn,
+.staff-page .btn,
+.users-page .btn {
+  font: inherit;
+  background: #f7f7f7;
+  color: #333;
+  border: 1px solid #e8e8e8;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.1;
+  min-height: 24px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.admin-layout .content button:hover,
+.admin-container button:hover,
+.appointments-page button:hover,
+.messages-page button:hover,
+.newsletter-page button:hover,
+.reports-page button:hover,
+.admin-coupons button:hover,
+.admin-reviews button:hover,
+.staff-page button:hover,
+.users-page button:hover,
+.admin-container .btn:hover,
+.appointments-page .btn:hover,
+.messages-page .btn:hover,
+.newsletter-page .btn:hover,
+.reports-page .btn:hover,
+.admin-coupons .btn:hover,
+.admin-reviews .btn:hover,
+.staff-page .btn:hover,
+.users-page .btn:hover {
+  background: #f0f0f0;
+  border-color: #dedede;
+}
+
+.admin-layout .content button.primary,
+.admin-container button.primary,
+.appointments-page button.primary,
+.messages-page button.primary,
+.newsletter-page button.primary,
+.reports-page button.primary,
+.admin-coupons button.primary,
+.admin-reviews button.primary,
+.staff-page button.primary,
+.users-page button.primary,
+.admin-container .btn.primary,
+.appointments-page .btn.primary,
+.messages-page .btn.primary,
+.newsletter-page .btn.primary,
+.reports-page .btn.primary,
+.admin-coupons .btn.primary,
+.admin-reviews .btn.primary,
+.staff-page .btn.primary,
+.users-page .btn.primary {
+  background: #915d5d;
+  color: #fff;
+  border-color: #915d5d;
+}
+
+.admin-layout .content button.primary:hover,
+.admin-container button.primary:hover,
+.appointments-page button.primary:hover,
+.messages-page button.primary:hover,
+.newsletter-page button.primary:hover,
+.reports-page button.primary:hover,
+.admin-coupons button.primary:hover,
+.admin-reviews button.primary:hover,
+.staff-page button.primary:hover,
+.users-page button.primary:hover,
+.admin-container .btn.primary:hover,
+.appointments-page .btn.primary:hover,
+.messages-page .btn.primary:hover,
+.newsletter-page .btn.primary:hover,
+.reports-page .btn.primary:hover,
+.admin-coupons .btn.primary:hover,
+.admin-reviews .btn.primary:hover,
+.staff-page .btn.primary:hover,
+.users-page .btn.primary:hover {
+  background: #7a4b4b;
+  border-color: #7a4b4b;
+}
+
+.admin-layout .content button.danger,
+.admin-layout .content button.btn-danger,
+.admin-container button.danger,
+.appointments-page button.danger,
+.messages-page button.danger,
+.newsletter-page button.danger,
+.reports-page button.danger,
+.admin-coupons button.danger,
+.admin-reviews button.danger,
+.staff-page button.danger,
+.users-page button.danger,
+.admin-container .btn-danger,
+.appointments-page .btn-danger,
+.messages-page .btn-danger,
+.newsletter-page .btn-danger,
+.reports-page .btn-danger,
+.admin-coupons .btn-danger,
+.admin-reviews .btn-danger,
+.staff-page .btn-danger,
+.users-page .btn-danger {
+  background: #e53935;
+  color: #fff;
+  border-color: #e53935;
+}
+
+.admin-layout .content button.danger:hover,
+.admin-layout .content button.btn-danger:hover,
+.admin-container button.danger:hover,
+.appointments-page button.danger:hover,
+.messages-page button.danger:hover,
+.newsletter-page button.danger:hover,
+.reports-page button.danger:hover,
+.admin-coupons button.danger:hover,
+.admin-reviews button.danger:hover,
+.staff-page button.danger:hover,
+.users-page button.danger:hover,
+.admin-container .btn-danger:hover,
+.appointments-page .btn-danger:hover,
+.messages-page .btn-danger:hover,
+.newsletter-page .btn-danger:hover,
+.reports-page .btn-danger:hover,
+.admin-coupons .btn-danger:hover,
+.admin-reviews .btn-danger:hover,
+.staff-page .btn-danger:hover,
+.users-page .btn-danger:hover {
+  background: #c62828;
+  border-color: #c62828;
+}
+
+.admin-layout .content button:disabled,
+.admin-container button:disabled,
+.appointments-page button:disabled,
+.messages-page button:disabled,
+.newsletter-page button:disabled,
+.reports-page button:disabled,
+.admin-coupons button:disabled,
+.admin-reviews button:disabled,
+.staff-page button:disabled,
+.users-page button:disabled,
+.admin-container .btn:disabled,
+.appointments-page .btn:disabled,
+.messages-page .btn:disabled,
+.newsletter-page .btn:disabled,
+.reports-page .btn:disabled,
+.admin-coupons .btn:disabled,
+.admin-reviews .btn:disabled,
+.staff-page .btn:disabled,
+.users-page .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-layout .content button.active,
+.admin-container button.active,
+.appointments-page button.active,
+.messages-page button.active,
+.newsletter-page button.active,
+.reports-page button.active,
+.admin-coupons button.active,
+.admin-reviews button.active,
+.staff-page button.active,
+.users-page button.active,
+.admin-container .btn.active,
+.appointments-page .btn.active,
+.messages-page .btn.active,
+.newsletter-page .btn.active,
+.reports-page .btn.active,
+.admin-coupons .btn.active,
+.admin-reviews .btn.active,
+.staff-page .btn.active,
+.users-page .btn.active {
+  background: #915d5d;
+  color: #fff;
+  border-color: #915d5d;
+}
+
+/* Admin typography + tables */
+.admin-layout .content h2 {
+  font-size: 24px;
+  margin: 0 0 16px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Admin headers/toolbars */
+.admin-layout .content .header-row,
+.admin-container .header-row,
+.appointments-page .header-row,
+.messages-page .header-row,
+.newsletter-page .header-row,
+.reports-page .header-row,
+.admin-coupons .header-row,
+.admin-reviews .header-row,
+.staff-page .header-row,
+.users-page .header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.admin-layout .content .header-actions,
+.admin-container .header-actions,
+.appointments-page .header-actions,
+.messages-page .header-actions,
+.newsletter-page .header-actions,
+.reports-page .header-actions,
+.admin-coupons .header-actions,
+.admin-reviews .header-actions,
+.staff-page .header-actions,
+.users-page .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-layout .content .filters,
+.admin-container .filters,
+.appointments-page .filters,
+.messages-page .filters,
+.newsletter-page .filters,
+.reports-page .filters,
+.admin-coupons .filters,
+.admin-reviews .filters,
+.staff-page .filters,
+.users-page .filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* Admin inputs/selects */
+.admin-layout .content input,
+.admin-layout .content select,
+.admin-layout .content textarea,
+.admin-container input,
+.admin-container select,
+.admin-container textarea,
+.appointments-page input,
+.appointments-page select,
+.appointments-page textarea,
+.messages-page input,
+.messages-page select,
+.messages-page textarea,
+.newsletter-page input,
+.newsletter-page select,
+.newsletter-page textarea,
+.reports-page input,
+.reports-page select,
+.reports-page textarea,
+.admin-coupons input,
+.admin-coupons select,
+.admin-coupons textarea,
+.admin-reviews input,
+.admin-reviews select,
+.admin-reviews textarea,
+.staff-page input,
+.staff-page select,
+.staff-page textarea,
+.users-page input,
+.users-page select,
+.users-page textarea {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #d8d8d8;
+  background: #fff;
+  color: #222;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.admin-layout .content input:focus,
+.admin-layout .content select:focus,
+.admin-layout .content textarea:focus,
+.admin-container input:focus,
+.admin-container select:focus,
+.admin-container textarea:focus,
+.appointments-page input:focus,
+.appointments-page select:focus,
+.appointments-page textarea:focus,
+.messages-page input:focus,
+.messages-page select:focus,
+.messages-page textarea:focus,
+.newsletter-page input:focus,
+.newsletter-page select:focus,
+.newsletter-page textarea:focus,
+.reports-page input:focus,
+.reports-page select:focus,
+.reports-page textarea:focus,
+.admin-coupons input:focus,
+.admin-coupons select:focus,
+.admin-coupons textarea:focus,
+.admin-reviews input:focus,
+.admin-reviews select:focus,
+.admin-reviews textarea:focus,
+.staff-page input:focus,
+.staff-page select:focus,
+.staff-page textarea:focus,
+.users-page input:focus,
+.users-page select:focus,
+.users-page textarea:focus {
+  outline: none;
+  border-color: #b38a8a;
+  box-shadow: 0 0 0 2px rgba(145, 93, 93, 0.15);
+}
+
+.admin-layout .content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-layout .content th,
+.admin-layout .content td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.admin-layout .content thead th {
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+  background: #fafafa;
+}
+
+.admin-layout .content tbody tr:nth-child(odd) {
+  background: #fcfcfc;
+}
+
+.admin-layout .content tbody tr:hover {
+  background: #f6f6f6;
+}
+
+.site-search-highlight {
+  background: #cda4aa;
+  color: #fff;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* SweetAlert2 theme to match Aurora palette */
+.swal2-popup {
+  border-radius: 14px;
+  padding: 1.5rem 1.6rem;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  box-shadow: 0 10px 30px rgba(145, 93, 93, 0.2);
+}
+
+.swal2-container {
+  z-index: 20000;
+}
+
+.swal2-title {
+  color: var(--aurora-text);
+  font-weight: 600;
+}
+
+.swal2-html-container {
+  color: var(--aurora-text-muted);
+}
+
+.swal2-styled.swal2-confirm {
+  background: var(--aurora-primary) !important;
+  border: 1px solid var(--aurora-primary) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+}
+
+.swal2-styled.swal2-cancel {
+  background: #fff !important;
+  border: 1px solid var(--aurora-primary) !important;
+  color: var(--aurora-primary) !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+}
+
+.swal2-styled:focus {
+  box-shadow: 0 0 0 3px rgba(145, 93, 93, 0.25) !important;
+}
+
+.swal2-icon.swal2-warning {
+  border-color: var(--aurora-accent) !important;
+  color: var(--aurora-primary) !important;
+}
+
+.swal2-icon.swal2-success {
+  border-color: var(--aurora-success-soft) !important;
+  color: var(--aurora-success) !important;
+}
+
+/* Aurora SweetAlert mixin classes */
+.aurora-swal-popup {
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(145, 93, 93, 0.2) !important;
+}
+
+.aurora-swal-title {
+  color: var(--aurora-text) !important;
+  font-weight: 600 !important;
+}
+
+.aurora-swal-body {
+  color: var(--aurora-text-muted) !important;
+}
+
+.aurora-swal-confirm {
+  background: var(--aurora-primary) !important;
+  border: 1px solid var(--aurora-primary) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+}
+
+.aurora-swal-cancel {
+  background: #fff !important;
+  border: 1px solid var(--aurora-primary) !important;
+  color: var(--aurora-primary) !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+}
+
+.aurora-swal-show {
+  animation: aurora-swal-in 180ms ease-out;
+}
+
+.aurora-swal-hide {
+  animation: aurora-swal-out 140ms ease-in;
+}
+
+.aurora-toast {
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--aurora-text) !important;
+  box-shadow: 0 10px 24px rgba(145, 93, 93, 0.18) !important;
+  border: 1px solid #f0e7e7 !important;
+}
+
+@media (max-width: 900px) {
+  .admin-layout .content {
+    padding: 16px;
+  }
+
+  .admin-layout .content .header-row,
+  .admin-container .header-row,
+  .appointments-page .header-row,
+  .messages-page .header-row,
+  .newsletter-page .header-row,
+  .reports-page .header-row,
+  .admin-coupons .header-row,
+  .admin-reviews .header-row,
+  .staff-page .header-row,
+  .users-page .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-layout .content .filters,
+  .admin-container .filters,
+  .appointments-page .filters,
+  .messages-page .filters,
+  .newsletter-page .filters,
+  .reports-page .filters,
+  .admin-coupons .filters,
+  .admin-reviews .filters,
+  .staff-page .filters,
+  .users-page .filters {
+    align-items: flex-start;
+  }
+
+  .admin-layout table,
+  .admin-layout .appointments-table,
+  .users-page table,
+  .admin-reviews table,
+  .admin-coupons table,
+  .messages-page table,
+  .reports-page table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .users-page .filters input {
+    width: 100%;
+  }
+}
+
+@keyframes aurora-swal-in {
+  from { transform: translateY(6px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes aurora-swal-out {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(6px) scale(0.98); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  button,
+  .login-link,
+  .logout-link,
+  .logout-btn,
+  .submit-btn {
+    min-height: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 15px;
+  }
+}

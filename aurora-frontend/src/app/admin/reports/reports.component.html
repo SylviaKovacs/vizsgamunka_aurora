@@ -1,0 +1,160 @@
+<div class="reports-page">
+  <div class="header-row">
+    <h2>Bevételi riportok</h2>
+    <div class="header-actions">
+      <label>
+        Hónap:
+        <select [(ngModel)]="selectedMonth" (change)="onMonthChange()">
+          <option value="">(Összes)</option>
+          <option *ngFor="let m of availableMonths" [value]="m">{{ formatMonthLabel(m) }}</option>
+        </select>
+      </label>
+      <button class="primary" (click)="loadReport()">Frissítés</button>
+      <button class="primary" (click)="exportCsv()">Export CSV</button>
+    </div>
+  </div>
+
+  <div class="messages">
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </div>
+
+  <div *ngIf="loading">Betöltés...</div>
+
+  <div class="summary" *ngIf="!loading">
+    <div class="card">
+      <div class="label">Összbevétel</div>
+      <div class="value">{{ totalRevenue | number:'1.0-0' }} Ft</div>
+    </div>
+    <div class="card">
+      <div class="label">Foglalások száma</div>
+      <div class="value">{{ totalCount }}</div>
+    </div>
+    <div class="card">
+      <div class="label">Jövőbeni bevétel</div>
+      <div class="value">{{ futureRevenue | number:'1.0-0' }} Ft</div>
+    </div>
+  </div>
+
+  <div class="grid" *ngIf="!loading">
+    <section class="panel">
+      <h3>Bevétel szakemberenként</h3>
+      <table *ngIf="revenueByStaff.length">
+        <thead>
+          <tr>
+            <th>Szakember</th>
+            <th>Foglalás</th>
+            <th>Bevétel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of revenueByStaff">
+            <td>{{ row.staffName }}</td>
+            <td>{{ row.count }}</td>
+            <td>{{ row.revenue | number:'1.0-0' }} Ft</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pie-wrap" *ngIf="staffPieLegend.length">
+        <div class="pie" [style.background]="staffPieGradient"></div>
+        <div class="pie-legend">
+          <div class="legend-row" *ngFor="let item of staffPieLegend">
+            <span class="legend-dot" [style.background]="item.color"></span>
+            <span class="legend-label">{{ item.label }}</span>
+            <span class="legend-meta">{{ item.percent }}%</span>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="!revenueByStaff.length">Nincs adat.</div>
+    </section>
+
+    <section class="panel">
+      <h3>Bevétel megoszlás szolgáltatásonként</h3>
+      <div class="top-services" *ngIf="serviceRevenue.length">
+        <div class="top-card" *ngFor="let row of topServicesByRevenue()">
+          <div class="top-title">{{ row.label }}</div>
+          <div class="top-value">{{ row.revenue | number:'1.0-0' }} Ft</div>
+          <div class="top-meta">{{ row.percent }}%</div>
+        </div>
+      </div>
+      <div class="pie-wrap" *ngIf="pieLegend.length">
+        <div class="pie" [style.background]="pieGradient"></div>
+        <div class="pie-legend">
+          <div class="legend-row" *ngFor="let item of pieLegend">
+            <span class="legend-dot" [style.background]="item.color"></span>
+            <span class="legend-label">{{ item.label }}</span>
+            <span class="legend-meta">{{ item.percent }}%</span>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="!serviceRevenue.length">Nincs adat.</div>
+    </section>
+
+    <section class="panel">
+      <h3>Előre lefoglalt bevétel dátum szerint</h3>
+      <table *ngIf="futureByDate.length">
+        <thead>
+          <tr>
+            <th>Dátum</th>
+            <th>Foglalás</th>
+            <th>Bevétel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of futureByDate">
+            <td>{{ row.date }}</td>
+            <td>{{ row.count }}</td>
+            <td>{{ row.revenue | number:'1.0-0' }} Ft</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pie-wrap" *ngIf="futurePieLegend.length">
+        <div class="pie" [style.background]="futurePieGradient"></div>
+        <div class="pie-legend">
+          <div class="legend-row" *ngFor="let item of futurePieLegend">
+            <span class="legend-dot" [style.background]="item.color"></span>
+            <span class="legend-label">{{ item.label }}</span>
+            <span class="legend-meta">{{ item.percent }}%</span>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="!futureByDate.length">Nincs adat.</div>
+    </section>
+  </div>
+
+  <section class="panel" *ngIf="!loading">
+    <h3>Bevétel foglalásonként</h3>
+    <table *ngIf="appointmentRevenue.length">
+      <thead>
+        <tr>
+          <th>Dátum</th>
+          <th>Idő</th>
+          <th>Szolgáltatás</th>
+          <th>Szakember</th>
+          <th>Vendég</th>
+          <th>Státusz</th>
+          <th>Ár</th>
+          <th>Előleg</th>
+          <th>Fizetve</th>
+          <th>Fizetés</th>
+          <th>Bevétel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of appointmentRevenue">
+          <td>{{ row.date }}</td>
+          <td>{{ row.time }}</td>
+          <td>{{ row.serviceLabel }}</td>
+          <td>{{ row.staffName }}</td>
+          <td>{{ row.clientName }}</td>
+          <td>{{ row.status }}</td>
+          <td>{{ row.price | number:'1.0-0' }} Ft</td>
+          <td>{{ row.depositAmount == null ? '-' : (row.depositAmount | number:'1.0-0') }} Ft</td>
+          <td>{{ row.paidAmount == null ? '-' : (row.paidAmount | number:'1.0-0') }} Ft</td>
+          <td>{{ row.paymentMethod || '-' }}</td>
+          <td>{{ row.revenue | number:'1.0-0' }} Ft</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!appointmentRevenue.length">Nincs adat.</div>
+  </section>
+</div>

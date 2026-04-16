@@ -1,0 +1,97 @@
+<div class="newsletter-page">
+  <div class="header-row">
+    <h2>Hírlevél küldés</h2>
+    <button class="primary" (click)="loadData()">Frissítés</button>
+  </div>
+
+  <div class="messages">
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <div class="success" *ngIf="success">{{ success }}</div>
+  </div>
+
+  <div *ngIf="loading">Betöltés...</div>
+
+  <div class="grid" *ngIf="!loading">
+    <section class="panel">
+      <h3>Kampány összeállítása</h3>
+
+      <label>
+        Tárgy
+        <input type="text" [(ngModel)]="subject" />
+      </label>
+
+      <label>
+        Tartalom
+        <textarea rows="6" [(ngModel)]="content"></textarea>
+      </label>
+
+      <div class="send-mode">
+        <label class="inline">
+          <input type="radio" name="sendMode" value="all" [(ngModel)]="sendMode" />
+          Küldés minden feliratkozónak
+        </label>
+        <label class="inline">
+          <input type="radio" name="sendMode" value="selected" [(ngModel)]="sendMode" />
+          Kijelölés listából
+        </label>
+      </div>
+
+      <label>
+        Címzettek import (email lista)
+        <textarea rows="3" [(ngModel)]="importEmails" placeholder="email1@example.com; email2@example.com"></textarea>
+      </label>
+
+      <div class="buttons">
+        <button type="button" (click)="applyImport()" [disabled]="sending">Importálás</button>
+        <button class="primary" type="button" (click)="send()" [disabled]="sending">
+          {{ sending ? 'Küldés...' : 'Kampány küldése' }}
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Feliratkozók</h3>
+      <div class="subscriber-actions">
+        <button type="button" (click)="selectAll(true)">Összes kijelölése</button>
+        <button type="button" (click)="selectAll(false)">Kijelölés törlése</button>
+      </div>
+      <div class="subscriber-list">
+        <div class="subscriber" *ngFor="let s of subscribers">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="selectedEmails[s.email]"
+              (change)="toggleEmail(s.email)"
+              [disabled]="sendMode === 'all'"
+            />
+            <span>{{ s.email }}</span>
+          </label>
+          <small>{{ s.subscribedAt | date:'yyyy.MM.dd HH:mm' }}</small>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" *ngIf="!loading">
+    <h3>Kampány előzmények</h3>
+    <table *ngIf="campaigns.length">
+      <thead>
+        <tr>
+          <th>Tárgy</th>
+          <th>Küldés ideje</th>
+          <th>Címzettek</th>
+          <th>Státusz</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of campaigns">
+          <td>{{ c.subject }}</td>
+          <td>{{ c.sentAt | date:'yyyy.MM.dd HH:mm' }}</td>
+          <td>{{ c.recipientsCount }}</td>
+          <td>{{ c.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!campaigns.length">Nincs kampány.</div>
+  </section>
+</div>

@@ -1,0 +1,158 @@
+<div class="staff-page">
+  <div class="header-row">
+    <div>
+      <h2>Saját időpontok</h2>
+      <p class="subtitle" *ngIf="staffName">Szakember: {{ staffName }}</p>
+    </div>
+    <button class="primary" (click)="exportToCSV()">CSV export</button>
+  </div>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Keresés név/email/telefon..."
+      [(ngModel)]="searchText"
+    />
+    <input type="date" [(ngModel)]="filterDate" />
+    <select [(ngModel)]="filterStatus">
+      <option value="">Összes státusz</option>
+      <option value="pending">Függőben</option>
+      <option value="completed">Teljesítve</option>
+      <option value="cancelled">Lemondva</option>
+    </select>
+  </div>
+
+  <div class="messages">
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </div>
+
+  <div *ngIf="loading">Betöltés...</div>
+
+  <div class="staff-dashboard" *ngIf="!loading">
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-label">Szűrt időpontok</div>
+        <div class="stat-value">{{ filteredAppointments.length }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Mai időpontok</div>
+        <div class="stat-value">{{ todayAppointments.length }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Függőben</div>
+        <div class="stat-value">{{ pendingCount }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Teljesítve</div>
+        <div class="stat-value">{{ completedCount }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lemondva</div>
+        <div class="stat-value">{{ cancelledCount }}</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-label">Összbevétel</div>
+        <div class="stat-value">{{ totalRevenue | number:'1.0-0' }} Ft</div>
+      </div>
+    </div>
+
+    <div class="next-appointment" *ngIf="nextAppointment">
+      <div class="next-title">Következő vendég</div>
+      <div class="next-main">
+        <div class="next-time">{{ nextAppointment.date }} &middot; {{ nextAppointment.time }}</div>
+        <div class="next-name">{{ nextAppointment.name }}</div>
+      </div>
+      <div class="next-sub">{{ nextAppointment.serviceLabel }}</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-head">Mai idővonal</div>
+      <div *ngIf="!todayAppointments.length" class="timeline-empty">
+        Ma nincs beírva időpont.
+      </div>
+      <div class="timeline-list" *ngIf="todayAppointments.length">
+        <div class="timeline-item" *ngFor="let a of todayAppointments">
+          <div class="timeline-time">{{ a.time }}</div>
+          <div class="timeline-body">
+            <div class="timeline-name">{{ a.name }}</div>
+            <div class="timeline-service">{{ a.serviceLabel }}</div>
+          </div>
+          <span class="timeline-status">{{ a.status }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary" *ngIf="!loading && filteredAppointments.length">
+    <div>Foglalások száma: <strong>{{ filteredAppointments.length }}</strong></div>
+    <div>Összbevétel: <strong>{{ totalRevenue | number:'1.0-0' }} Ft</strong></div>
+  </div>
+
+  <table *ngIf="!loading && filteredAppointments.length" class="staff-table">
+    <thead>
+      <tr>
+        <th>Név</th>
+        <th>Szolgáltatás</th>
+        <th>Dátum</th>
+        <th>Idő</th>
+        <th>Ár</th>
+        <th>Státusz</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of filteredAppointments">
+        <td>{{ a.name }}</td>
+        <td>{{ a.serviceLabel }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.time }}</td>
+        <td>{{ a.price || 0 }} Ft</td>
+        <td>{{ a.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !filteredAppointments.length">
+    Nincs megjeleníthető időpont.
+  </div>
+
+  <div class="panel">
+    <h3>Idősáv zárolása (pl. ebéd)</h3>
+    <div class="block-form">
+      <label>Dátum:</label>
+      <input type="date" [(ngModel)]="blockDate" />
+
+      <label>Idő:</label>
+      <input type="time" [(ngModel)]="blockTime" />
+
+      <label>Időtartam (perc):</label>
+      <input type="number" min="15" step="15" [(ngModel)]="blockDuration" />
+
+      <label>Megjegyzés:</label>
+      <input type="text" [(ngModel)]="blockNote" placeholder="Ebéd" />
+
+      <button class="primary" (click)="createBlock()">Zárolás</button>
+    </div>
+
+    <table *ngIf="blockedSlots.length" class="staff-table">
+      <thead>
+        <tr>
+          <th>Dátum</th>
+          <th>Idő</th>
+          <th>Időtartam</th>
+          <th>Megjegyzés</th>
+          <th>Művelet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of blockedSlots">
+          <td>{{ b.date }}</td>
+          <td>{{ b.time }}</td>
+          <td>{{ b.durationMinutes }} perc</td>
+          <td>{{ b.note || '-' }}</td>
+          <td><button class="danger" (click)="deleteBlock(b.id)">Törlés</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!blockedSlots.length">Nincs zárolt idősáv.</div>
+  </div>
+</div>

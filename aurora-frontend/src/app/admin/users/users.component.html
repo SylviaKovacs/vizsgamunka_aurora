@@ -1,0 +1,160 @@
+<div class="users-page">
+  <div class="header-row">
+    <h2>Felhasználók</h2>
+    <div class="actions">
+      <button (click)="exportToCSV()">CSV export</button>
+      <button class="primary" (click)="loadUsers()">Frissítés</button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Keresés név/email/telefon/szerep..."
+      [(ngModel)]="searchText"
+    />
+    <label class="inline">
+      <input type="checkbox" [(ngModel)]="showArchived" />
+      Csak archiváltak
+    </label>
+    <label class="inline">
+      <input type="checkbox" [(ngModel)]="showBlacklistedOnly" />
+      Csak feketelistások
+    </label>
+  </div>
+
+  <div class="messages">
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <div class="success" *ngIf="success">{{ success }}</div>
+  </div>
+
+  <div *ngIf="loading">Betöltés...</div>
+
+  <table *ngIf="!loading && filteredUsers.length">
+    <thead>
+      <tr>
+        <th>Név</th>
+        <th>Email</th>
+        <th>Telefon</th>
+        <th>Szerep</th>
+        <th>Foglalás</th>
+        <th>Db</th>
+        <th>Hírlevél</th>
+        <th>Regisztracio</th>
+        <th>Allapot</th>
+        <th>Feketelista</th>
+        <th>Muvelet</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let u of filteredUsers">
+        <tr>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.phone || '-' }}</td>
+          <td>{{ u.role }}</td>
+          <td>
+            <span class="chip" [class.chip-muted]="!u.hasAppointments">
+              {{ u.hasAppointments ? 'Van' : 'Nincs' }}
+            </span>
+          </td>
+          <td>{{ u.appointmentCount || 0 }}</td>
+          <td>{{ u.newsletter ? 'Igen' : 'Nem' }}</td>
+          <td>{{ u.createdAt | date:'yyyy.MM.dd HH:mm' }}</td>
+          <td>
+            <span class="chip" [class.chip-muted]="u.active === false">
+              {{ u.active === false ? 'Archivált' : 'Aktív' }}
+            </span>
+          </td>
+          <td>
+            <div class="blacklist-cell">
+              <span class="chip" [class.chip-danger]="u.blacklisted">
+                {{ u.blacklisted ? 'Feketelistás' : '-' }}
+              </span>
+              <div class="muted" *ngIf="u.blacklistedAt">
+                {{ u.blacklistedAt | date:'yyyy.MM.dd' }}
+              </div>
+              <div class="muted" *ngIf="u.blacklistReason">
+                {{ u.blacklistReason }}
+              </div>
+            </div>
+          </td>
+          <td class="action-cell">
+            <button class="btn" (click)="startEdit(u)">Szerk.</button>
+            <button class="btn" (click)="toggleActive(u)">
+              {{ u.active === false ? 'Vissza' : 'Archiv' }}
+            </button>
+            <button class="btn btn-danger" (click)="toggleBlacklist(u)">
+              {{ u.blacklisted ? 'Levesz' : 'Feketel.' }}
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="editingUserId === u.id" class="edit-row">
+          <td colspan="11">
+            <div class="edit-panel">
+              <div class="edit-grid">
+                <label>Név <input type="text" [(ngModel)]="editModel.name" /></label>
+                <label>Email <input type="text" [(ngModel)]="editModel.email" /></label>
+                <label>Telefon <input type="text" [(ngModel)]="editModel.phone" /></label>
+                <label>Iranyitoszam <input type="text" [(ngModel)]="editModel.addressZip" /></label>
+                <label>Varos <input type="text" [(ngModel)]="editModel.addressCity" /></label>
+                <label>Utca <input type="text" [(ngModel)]="editModel.addressStreet" /></label>
+                <label>Hazszam <input type="text" [(ngModel)]="editModel.addressHouseNumber" /></label>
+                <label class="inline">
+                  <input type="checkbox" [(ngModel)]="editModel.newsletter" />
+                  Hírlevél
+                </label>
+              </div>
+              <div class="edit-actions">
+                <button class="primary" (click)="saveEdit(u)">Mentes</button>
+                <button (click)="cancelEdit()">Megse</button>
+              </div>
+              <div class="appointments-panel">
+                <div class="appointments-head">
+                  <div class="appointments-title">Foglalások</div>
+                  <div class="appointments-actions">
+                    <label class="inline small">
+                      <input type="checkbox" [(ngModel)]="showFutureOnly" />
+                      Csak jovobeli
+                    </label>
+                    <button (click)="loadAppointments(u)">Frissítés</button>
+                  </div>
+                </div>
+                <div class="muted" *ngIf="appointmentsLoading[u.id]">Betöltés...</div>
+                <div class="muted" *ngIf="!appointmentsLoading[u.id] && (appointmentsByUserId[u.id]?.length || 0) === 0">
+                  Nincs foglalás.
+                </div>
+                <table class="appointments-table" *ngIf="!appointmentsLoading[u.id] && (getVisibleAppointments(u).length || 0) > 0">
+                  <thead>
+                    <tr>
+                      <th>Datum</th>
+                      <th>Idopont</th>
+                      <th>Szolgaltatas</th>
+                      <th>Szakember</th>
+                      <th>Statusz</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let a of getVisibleAppointments(u)" [class.row-next]="a.id === getNextUpcomingId(u)">
+                      <td>{{ a.date | date:'yyyy.MM.dd' }}</td>
+                      <td>{{ a.time }}</td>
+                      <td>{{ a.serviceLabel }}</td>
+                      <td>{{ a.staffName || '-' }}</td>
+                      <td>
+                        <span [class]="statusClass(a.status)">{{ a.status }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !filteredUsers.length">
+    Nincs megjeleníthető felhasználó.
+  </div>
+</div>

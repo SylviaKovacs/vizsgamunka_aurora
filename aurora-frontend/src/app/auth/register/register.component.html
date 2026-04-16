@@ -1,0 +1,98 @@
+<div class="register-container">
+  <h2>Regisztráció</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Név</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Jelszó</mat-label>
+
+      <input matInput 
+             [type]="hidePassword ? 'password' : 'text'" 
+             formControlName="password"
+             (keydown)="onPasswordKey($event)">
+
+      <button mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hidePassword = !hidePassword">
+
+        <span class="password-icon" [innerHTML]="hidePassword ? eyeClosed : eyeOpen"></span>
+
+      </button>
+    </mat-form-field>
+
+    <div class="caps-warning" *ngIf="isCapsLockOn">
+      ⚠️ A Caps Lock be van kapcsolva
+    </div>
+
+    <div class="strength-container" *ngIf="passwordStrength > 0">
+      <div class="strength-bar" [ngClass]="{
+        'weak': passwordStrength <= 2,
+        'medium': passwordStrength === 3,
+        'strong': passwordStrength >= 4
+      }"></div>
+
+      <p class="strength-text">
+        {{
+          passwordStrength <= 2 ? 'Gyenge jelszó' :
+          passwordStrength === 3 ? 'Közepes jelszó' :
+          'Erős jelszó'
+        }}
+      </p>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Jelszó megerősítése</mat-label>
+
+      <input matInput 
+             [type]="hideConfirm ? 'password' : 'text'" 
+             formControlName="confirmPassword">
+
+      <button mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hideConfirm = !hideConfirm">
+
+        <span class="password-icon" [innerHTML]="hideConfirm ? eyeClosed : eyeOpen"></span>
+
+      </button>
+    </mat-form-field>
+    <div class="social-divider">
+      <span>Vagy</span>
+    </div>
+
+    <div class="social-buttons">
+      <button type="button" class="social-btn google" (click)="registerWithProvider('google')">
+        <span class="social-icon" aria-hidden="true">G</span>
+        Google fiókkal
+      </button>
+      <button type="button" class="social-btn facebook" (click)="registerWithProvider('facebook')">
+        <span class="social-icon" aria-hidden="true">f</span>
+        Facebook fiókkal
+      </button>
+    </div>
+
+    <mat-checkbox formControlName="newsletter" class="newsletter-box">
+    Feliratkozom a hírlevélre
+    </mat-checkbox>
+
+    <button type="submit" mat-raised-button>Regisztráció</button>
+
+
+    <p style="margin-top: 15px;">
+      Már van fiókod?
+      <a routerLink="/main/login">Lépj be itt!</a>
+    </p>
+
+  </form>
+</div>

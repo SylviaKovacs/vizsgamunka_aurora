@@ -1,0 +1,46 @@
+<div class="messages-page">
+  <h2>Kapcsolati üzenetek</h2>
+
+  <div class="filters">
+    <button type="button" [class.active]="filter === 'all'" (click)="filter = 'all'">Összes</button>
+    <button type="button" [class.active]="filter === 'new'" (click)="filter = 'new'">Új</button>
+    <button type="button" [class.active]="filter === 'read'" (click)="filter = 'read'">Olvasott</button>
+  </div>
+
+  <div *ngIf="loading" class="info">Betöltés...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && filteredMessages.length === 0" class="info">
+    Nincs beérkezett üzenet.
+  </div>
+
+  <table *ngIf="!loading && !error && filteredMessages.length > 0">
+    <thead>
+      <tr>
+        <th>Státusz</th>
+        <th>Név</th>
+        <th>Email</th>
+        <th>Üzenet</th>
+        <th>Dátum</th>
+        <th>Művelet</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let msg of filteredMessages" [class.unread]="msg.status === 'new'">
+        <td>
+          <span class="status" [class.new]="msg.status === 'new'">
+            {{ msg.status === 'new' ? 'új' : 'olvasott' }}
+          </span>
+        </td>
+        <td>{{ msg.name }}</td>
+        <td>{{ msg.email }}</td>
+        <td class="message">{{ msg.message }}</td>
+        <td>{{ formatDate(msg.createdAt) }}</td>
+        <td class="actions">
+          <button type="button" (click)="markRead(msg)" [disabled]="msg.status === 'read'">Olvasott</button>
+          <button type="button" class="danger" (click)="deleteMessage(msg)">Törlés</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

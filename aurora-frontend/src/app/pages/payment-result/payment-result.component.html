@@ -1,0 +1,16 @@
+<section class="payment-result">
+  <div class="result-card">
+    <h1>Fizetési státusz</h1>
+
+    <p *ngIf="loading">Ellenőrzés folyamatban...</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <div *ngIf="!loading && !error">
+      <p *ngIf="status === 'paid'" class="success">Sikeres fizetés. Köszönjük!</p>
+      <p *ngIf="status === 'pending'" class="info">A fizetés feldolgozás alatt van.</p>
+      <p *ngIf="status === 'failed'" class="error">A fizetés nem sikerült.</p>
+    </div>
+
+    <a routerLink="/main" class="back-link">Vissza a főoldalra</a>
+  </div>
+</section>

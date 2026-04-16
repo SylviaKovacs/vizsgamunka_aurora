@@ -1,0 +1,257 @@
+.staff-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.staff-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #f0e0e8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 6px 16px rgba(145, 93, 93, 0.12);
+}
+
+.stat-card.accent {
+  background: #fff7fb;
+  border-color: #ffd6ee;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #6a4a4a;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #915d5d;
+}
+
+.next-appointment {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #f0e0e8;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(145, 93, 93, 0.12);
+}
+
+.next-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #9a6b6b;
+  margin-bottom: 6px;
+}
+
+.next-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.next-time {
+  font-weight: 600;
+  color: #7a4b4b;
+}
+
+.next-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #3f2b2b;
+}
+
+.next-sub {
+  margin-top: 6px;
+  color: #6a4a4a;
+}
+
+.timeline {
+  border: 1px solid #f0e0e8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(145, 93, 93, 0.12);
+}
+
+.timeline-head {
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #915d5d;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #faf6f8;
+  border: 1px solid #f2e3ea;
+}
+
+.timeline-time {
+  font-weight: 700;
+  color: #7a4b4b;
+}
+
+.timeline-name {
+  font-weight: 600;
+  color: #3f2b2b;
+}
+
+.timeline-service {
+  font-size: 12px;
+  color: #7a4b4b;
+}
+
+.timeline-status {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #fff;
+  border: 1px solid #ead6dc;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #7a4b4b;
+}
+
+.timeline-empty {
+  color: #7a4b4b;
+  font-size: 13px;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #666;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.filters input,
+.filters select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.summary {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: #fff7fb;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #ffd6ee;
+}
+
+.staff-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.staff-table th,
+.staff-table td {
+  border-bottom: 1px solid #eee;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.primary {
+  background: #915d5d;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #7a4b4b;
+}
+
+.panel {
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.block-form {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.block-form input {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.danger {
+  background: #e53935;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.error {
+  color: #b00020;
+}
+
+@media (max-width: 720px) {
+  .next-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .timeline-status {
+    justify-self: flex-start;
+  }
+}

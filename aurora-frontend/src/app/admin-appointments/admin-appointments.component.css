@@ -1,0 +1,637 @@
+/* ================================
+   ÁLTALÁNOS ADMIN STÍLUSOK
+================================ */
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* ================================
+   FELSŐ ESZKÖZTÁR
+================================ */
+
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.view-switch {
+  display: flex;
+  gap: 10px;
+
+  button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #f7f7f7;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &.active {
+      background: #333;
+      color: white;
+      border-color: #333;
+    }
+
+    &:hover {
+      background: #eaeaea;
+    }
+  }
+}
+
+.export-btn {
+  background: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    background: #43a047;
+  }
+}
+
+/* ================================
+   LISTA NÉZET
+================================ */
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+
+  th {
+    text-align: left;
+    padding: 10px;
+    background: #f2f2f2;
+    border-bottom: 2px solid #ddd;
+  }
+
+  td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+  }
+
+  tr:hover {
+    background: #fafafa;
+    cursor: pointer;
+  }
+}
+
+.status-select {
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+
+  &.pending {
+    background: #fff3cd;
+  }
+  &.confirmed {
+    background: #d4edda;
+  }
+  &.completed {
+    background: #cce5ff;
+  }
+  &.cancelled {
+    background: #f8d7da;
+  }
+}
+
+.delete-btn {
+  background: #e53935;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background: #c62828;
+  }
+}
+
+/* ================================
+   PAGINATION
+================================ */
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+
+  .page-controls {
+    display: flex;
+    gap: 6px;
+  }
+}
+
+/* ================================
+   NAPTÁR NÉZET
+================================ */
+
+.calendar-view {
+  margin-top: 20px;
+}
+
+.calendar-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.calendar-print-meta {
+  display: none;
+  text-align: left;
+  font-size: 12px;
+  color: #333;
+}
+
+.calendar-print-meta .print-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.calendar-print-meta .print-week {
+  font-weight: 600;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .nav-btn {
+    background: #eee;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+.calendar-day {
+  background: #fafafa;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid #eee;
+}
+
+.calendar-date {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.no-appointments {
+  font-size: 13px;
+  color: #999;
+}
+
+.appointment-card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 8px;
+  border: 1px solid #e5e5e5;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .time {
+    font-weight: 600;
+    color: #333;
+  }
+
+  .service {
+    color: #444;
+  }
+
+  .price {
+    color: #222;
+    font-weight: 600;
+  }
+
+  .staff {
+    color: #666;
+  }
+
+  .client {
+    color: #000;
+    font-weight: 500;
+  }
+}
+
+/* ================================
+   MODAL
+================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  width: 420px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.modal-content {
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h3 {
+    margin: 0;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+  }
+}
+
+.modal-body {
+  margin-top: 15px;
+
+  .modal-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+
+    .label {
+      font-weight: 600;
+    }
+  }
+}
+
+.action-buttons {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.status-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status-btn {
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  background: #f5f5f5;
+}
+
+.status-btn.pending {
+  background: #fff3cd;
+  border-color: #ffe69c;
+}
+
+.status-btn.confirmed {
+  background: #d4edda;
+  border-color: #b7dfc2;
+}
+
+.status-btn.completed {
+  background: #cce5ff;
+  border-color: #b8d7ff;
+}
+
+.status-btn.cancelled {
+  background: #f8d7da;
+  border-color: #f1b0b7;
+}
+
+.inline-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.inline-edit .edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-edit .edit-row label {
+  min-width: 70px;
+  font-weight: 600;
+}
+
+.inline-edit input,
+.inline-edit select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.secondary-btn {
+  padding: 6px 12px;
+  background: #eee;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: #e0e0e0;
+}
+
+.edit-form {
+  border-top: 1px solid #eee;
+  margin-top: 10px;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-row label {
+  min-width: 70px;
+  font-weight: 600;
+}
+
+.edit-row input,
+.edit-row select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.hint {
+  margin-top: 4px;
+  color: #999;
+  font-size: 12px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+
+  .close-btn {
+    padding: 6px 12px;
+    background: #ddd;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .delete-btn {
+    background: #e53935;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+  }
+}
+.appointment-card.pending {
+  border-left: 4px solid #ffecb3;
+  background: #fffdf3;
+}
+
+.appointment-card.confirmed {
+  border-left: 4px solid #c8e6c9;
+  background: #f3fff3;
+}
+
+.appointment-card.completed {
+  border-left: 4px solid #bbdefb;
+  background: #f4f9ff;
+}
+
+.appointment-card.cancelled {
+  border-left: 4px solid #ffcdd2;
+  background: #fff5f5;
+}
+.status-pill {
+  margin-top: 4px;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #eee;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .admin-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  th, td {
+    white-space: nowrap;
+  }
+
+  .pagination {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.summary-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: #fff7fb;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ffd6ee;
+  margin-bottom: 16px;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    font-size: 11px;
+    color: #111;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .calendar-view,
+  .calendar-view * {
+    visibility: visible;
+  }
+
+  .calendar-view {
+    position: static;
+    width: 100%;
+  }
+
+  .calendar-staff-filter,
+  .calendar-header,
+  .print-btn {
+    display: none !important;
+  }
+
+  .admin-toolbar,
+  .admin-toolbar * {
+    visibility: visible;
+  }
+
+  .admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .admin-toolbar .export-btn {
+    display: none !important;
+  }
+
+  .calendar-top-bar {
+    display: block;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ddd;
+    position: relative;
+    z-index: 2;
+  }
+
+  .calendar-print-meta {
+    display: block;
+  }
+
+  .calendar-grid {
+    gap: 6px;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .calendar-day {
+    padding: 6px;
+    min-height: auto;
+    border-radius: 6px;
+  }
+
+  .calendar-date {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .appointment-card {
+    padding: 4px;
+    font-size: 10.5px;
+    border-radius: 4px;
+  }
+
+  .appointment-card .price,
+  .appointment-card .client {
+    font-weight: 600;
+  }
+
+  .status-pill {
+    font-size: 9px;
+    padding: 1px 6px;
+  }
+}

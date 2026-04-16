@@ -1,0 +1,230 @@
+:host {
+  display: block;
+  background: #fff;
+  font-family: var(--font-body);
+}
+
+/* Felső bevezető */
+.team-hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+
+.team-hero h1 {
+  font-size: 2.6em;
+  color: #cda4aa;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.team-hero p {
+  font-size: 1.15em;
+  color: #915d5d;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Slider konténer */
+.team-slider {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto 80px;
+  padding: 50px 20px;
+  background: linear-gradient(180deg, #fff 0%, #fdf4f6 100%);
+  border-radius: 22px;
+  box-shadow: 0 6px 22px rgba(205, 164, 170, 0.25);
+  overflow: hidden;
+}
+
+/* Slide */
+.slide {
+  display: none;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.slide.active {
+  display: block;
+}
+
+/* Tartalom */
+.content {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Kép */
+.image-wrapper {
+  position: relative;
+  width: 300px;
+  height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(205, 164, 170, 0.35);
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.slide.active .image-wrapper img:hover {
+  transform: scale(1.05);
+}
+
+/* Szöveg */
+.text {
+  max-width: 420px;
+}
+
+.text h2 {
+  font-size: 2em;
+  color: #cda4aa;
+  margin-bottom: 6px;
+}
+
+.text h3 {
+  font-size: 1.1em;
+  color: #915d5d;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(205, 164, 170, 0.2);
+  color: #7a4a4a;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.text p {
+  font-size: 1.05em;
+  color: #555;
+  line-height: 1.55;
+}
+
+/* Navigációs nyilak */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #cda4aa;
+  color: #fff;
+  border: none;
+  font-size: 2.2em;
+  padding: 8px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.nav:hover {
+  background: #b88c94;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nav.prev {
+  left: 20px;
+}
+
+.nav.next {
+  right: 20px;
+}
+
+/* Animáció */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobilbarát */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .image-wrapper {
+    width: 90%;
+    height: auto;
+  }
+
+  .nav {
+    font-size: 1.8em;
+  }
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+  gap: 10px;
+}
+
+.dots span {
+  width: 12px;
+  height: 12px;
+  background: #e3c8cd;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.dots span.active {
+  background: #cda4aa;
+  transform: scale(1.2);
+}
+.slide {
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  transition: opacity 0.6s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  position: relative;
+}
+.book-btn {
+  display: block;
+  width: fit-content;
+  margin: 30px auto 0;
+  padding: 12px 28px;
+  background: #cda4aa;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(205, 164, 170, 0.25);
+}
+
+.book-btn:hover {
+  background: #b88c94;
+  transform: scale(1.05);
+}

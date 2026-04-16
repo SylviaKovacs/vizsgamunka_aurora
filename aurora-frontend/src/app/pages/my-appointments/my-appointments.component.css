@@ -1,0 +1,182 @@
+.my-appointments {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 30px 25px;
+  background: #ffffff;
+  border: 1px solid #e6dada;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  color: #915d5d;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.my-appointments h2 {
+  margin-bottom: 8px;
+  font-size: 1.6em;
+  color: #915d5d;
+  font-weight: bold;
+}
+
+.note {
+  margin: 0 0 16px;
+  font-size: 0.9em;
+}
+
+.appointment-card {
+  border: 1px solid #e6dada;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.appointment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.appointment-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0;
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn,
+.save-btn,
+.cancel-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cda4aa;
+  background: #fff;
+  color: #915d5d;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.review-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cda4aa;
+  background: #fdf4f6;
+  color: #915d5d;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.edit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.save-btn {
+  background: #915d5d;
+  color: #fff;
+  border-color: #915d5d;
+}
+
+.cancel-btn {
+  background: transparent;
+}
+
+.edit-form {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.edit-note {
+  font-size: 0.85em;
+  color: #915d5d;
+}
+
+.edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.edit-form input {
+  padding: 8px 10px;
+  border: 1px solid #cda4aa;
+  border-radius: 6px;
+}
+
+.edit-form select {
+  padding: 8px 10px;
+  border: 1px solid #cda4aa;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.review-form {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+  background: #fff7f9;
+  border: 1px solid #e6dada;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.review-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.review-form textarea {
+  padding: 8px 10px;
+  border: 1px solid #cda4aa;
+  border-radius: 6px;
+  resize: vertical;
+  min-height: 90px;
+}
+
+.error {
+  color: #c0392b;
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+.success {
+  color: #27ae60;
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+.info {
+  font-weight: bold;
+}
+
+.empty {
+  margin: 8px 0 12px;
+  font-weight: bold;
+}
+
+.edit-hint {
+  font-size: 0.85em;
+  margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+  .my-appointments {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .appointment-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

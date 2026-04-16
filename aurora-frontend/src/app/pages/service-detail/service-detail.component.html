@@ -1,0 +1,89 @@
+<section class="detail-hero" *ngIf="service" [style.setProperty]="'--accent: ' + service.accent">
+  <div class="hero-overlay"></div>
+  <img class="hero-image" [src]="service.image" [alt]="service.title" />
+  <div class="hero-content">
+    <p class="hero-eyebrow">Aurora Signature</p>
+    <h1>{{ service.title }}</h1>
+    <p class="hero-subtitle">{{ service.subtitle }}</p>
+    <div class="hero-actions">
+      <a class="primary-btn" routerLink="/main/appointment">Időpontot kérek</a>
+      <a class="ghost-btn" routerLink="/main/arak">Árlista megtekintése</a>
+    </div>
+  </div>
+</section>
+
+<section class="detail-wrap" *ngIf="service" [style.setProperty]="'--accent: ' + service.accent">
+  <div class="detail-intro">
+    <div>
+      <h2>Hangulat &amp; élmény</h2>
+      <p>{{ service.mood }}</p>
+    </div>
+    <div class="detail-highlights">
+      <div class="highlight" *ngFor="let h of service.highlights">
+        <span class="dot"></span>
+        <p>{{ h }}</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="detail-strip">
+    <div class="strip-head">
+      <h3>Előtte &amp; Utána</h3>
+      <p>Néhány pillanat, ami megmutatja a finom átalakulást.</p>
+    </div>
+    <div class="strip-grid">
+      <div class="strip-item" *ngFor="let item of service.gallery">
+        <img [src]="item.src" [alt]="service.title + ' ' + item.label" />
+        <span>{{ item.label }}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="detail-grid">
+    <article class="detail-card">
+      <h3>Kiemelt kezelések</h3>
+      <div class="treatments">
+        <div class="treatment" *ngFor="let t of service.treatments">
+          <h4>{{ t.name }}</h4>
+          <p>{{ t.detail }}</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="detail-card">
+      <h3>Rituálé, ahogy nálunk zajlik</h3>
+      <ol class="steps">
+        <li *ngFor="let step of service.rituals">{{ step }}</li>
+      </ol>
+    </article>
+  </div>
+
+  <div class="detail-grid">
+    <article class="detail-card muted">
+      <h3>Előkészület</h3>
+      <ul>
+        <li *ngFor="let tip of service.prepTips">{{ tip }}</li>
+      </ul>
+    </article>
+
+    <article class="detail-card muted">
+      <h3>Utóápolás</h3>
+      <ul>
+        <li *ngFor="let tip of service.aftercare">{{ tip }}</li>
+      </ul>
+    </article>
+  </div>
+
+  <section class="detail-cta">
+    <div>
+      <h2>Foglalj időpontot, amikor neked a legjobb</h2>
+      <p>Online naptárunkban azonnal láthatod a szabad időpontokat és a választható szakembereket.</p>
+    </div>
+    <a class="primary-btn" routerLink="/main/appointment">Foglalás indítása</a>
+  </section>
+</section>
+
+<section class="detail-fallback" *ngIf="!service">
+  <h2>Ez a szolgáltatás jelenleg nem elérhető.</h2>
+  <a class="primary-btn" routerLink="/main/services">Vissza a szolgáltatásokhoz</a>
+</section>

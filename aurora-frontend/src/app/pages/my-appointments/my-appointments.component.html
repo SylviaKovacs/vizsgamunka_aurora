@@ -1,0 +1,96 @@
+<div class="my-appointments">
+  <h2>Időpontjaim</h2>
+
+  <p class="note">Módosítás az időpont előtti vasárnap 23:59-ig lehetséges.</p>
+
+  <p *ngIf="loading" class="info">Betöltés...</p>
+
+  <div *ngIf="!loading && !error && appointments.length === 0" class="empty">
+    Nincs foglalt időpontod.
+  </div>
+
+
+  <div class="appointment-card" *ngFor="let a of appointments">
+    <div class="appointment-header">
+      <div class="service">{{ a.serviceLabel }}</div>
+      <div class="status">{{ a.status }}</div>
+    </div>
+
+    <div class="appointment-row">
+      <span>Dátum:</span>
+      <strong>{{ formatDate(a.date) }}</strong>
+    </div>
+    <div class="appointment-row">
+      <span>Időpont:</span>
+      <strong>{{ a.time }}</strong>
+    </div>
+    <div class="appointment-row">
+      <span>Szakember:</span>
+      <strong>{{ a.staffName || 'Nincs megadva' }}</strong>
+    </div>
+    <div class="appointment-row">
+      <span>Szolgáltatás:</span>
+      <strong>{{ a.serviceLabel }}</strong>
+    </div>
+
+    <div class="edit-hint" *ngIf="!canEdit(a)">
+      Az időpont már nem módosítható.
+    </div>
+    <div class="edit-hint" *ngIf="canEdit(a)">
+      {{ getEditHint(a) }}
+    </div>
+
+    <div *ngIf="editingId !== a.id" class="actions">
+      <button type="button" class="edit-btn" [disabled]="!canEdit(a)" (click)="startEdit(a)">
+        Módosítás
+      </button>
+      <button type="button" class="review-btn" *ngIf="canReview(a)" (click)="openReview(a)">
+        Értékelés
+      </button>
+    </div>
+
+    <div *ngIf="editingId === a.id" class="edit-form">
+      <div class="edit-note">
+        Csak ugyanarra a szolgáltatásra és szakemberre módosítható.
+      </div>
+      <label>
+        Dátum
+        <input type="date" [(ngModel)]="editDate" (change)="onEditDateChange(a)" />
+      </label>
+      <label>
+        Időpont
+        <select *ngIf="editAvailableTimes.length > 0" [(ngModel)]="editTime">
+          <option *ngFor="let t of editAvailableTimes" [value]="t">{{ t }}</option>
+        </select>
+        <input *ngIf="editAvailableTimes.length === 0" type="time" [(ngModel)]="editTime" />
+      </label>
+      <div class="actions">
+        <button type="button" class="save-btn" (click)="saveEdit(a)">Mentés</button>
+        <button type="button" class="cancel-btn" (click)="cancelEdit()">Mégse</button>
+      </div>
+    </div>
+
+    <div class="review-form" *ngIf="reviewOpenId === a.id">
+      <label>
+        Értékelés (1-5)
+        <select [(ngModel)]="reviewRating">
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="4">4</option>
+          <option [ngValue]="3">3</option>
+          <option [ngValue]="2">2</option>
+          <option [ngValue]="1">1</option>
+        </select>
+      </label>
+      <label>
+        Megjegyzés
+        <textarea [(ngModel)]="reviewComment" placeholder="Oszd meg a tapasztalatod..."></textarea>
+      </label>
+      <div class="actions">
+        <button type="button" class="save-btn" [disabled]="reviewSubmitting" (click)="submitReview(a)">
+          Küldés
+        </button>
+        <button type="button" class="cancel-btn" (click)="closeReview()">Mégse</button>
+      </div>
+    </div>
+  </div>
+</div>
