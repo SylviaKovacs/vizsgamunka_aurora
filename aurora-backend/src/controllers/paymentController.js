@@ -9,6 +9,8 @@ const BARION_POS_KEY = process.env.BARION_POS_KEY || '';
 const BARION_PAYEE = process.env.BARION_PAYEE || '';
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:4200';
 const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:5000';
+const BARION_SUCCESS_STATUSES = new Set(['Succeeded']);
+const BARION_FAILED_STATUSES = new Set(['Failed', 'Canceled', 'Cancelled', 'Expired']);
 
 const normalizeAmount = (value) => {
   const amount = Number(value);
@@ -49,13 +51,62 @@ const buildPaymentAmount = (appointment) => {
 };
 
 const fetchBarionState = async (paymentId) => {
-  const response = await fetch(`${BARION_BASE}/v2/Payment/GetPaymentState`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ POSKey: BARION_POS_KEY, PaymentId: paymentId })
-  });
-  const data = await response.json();
-  return { ok: response.ok, data };
+  const url = new URL(`${BARION_BASE.replace(/\/+$/, '')}/v2/Payment/GetPaymentState`);
+  url.searchParams.set('POSKey', BARION_POS_KEY);
+  url.searchParams.set('PaymentId', paymentId);
+
+  const response = await fetch(url);
+  const data = await response.json().catch(() => ({}));
+  return { ok: response.ok, data, statusCode: response.status };
+};
+
+const syncAppointmentWithBarionState = async (appointment, paymentId) => {
+  const state = await fetchBarionState(paymentId);
+  if (!state.ok) {
+    return {
+      ok: false,
+      statusCode: state.statusCode,
+      error: state.data?.Errors?.[0]?.Description || 'Fizetesi statusz nem elerheto'
+    };
+  }
+
+  const barionStatus = String(state.data?.Status || 'Unknown').trim();
+  const prevPaymentStatus = appointment.paymentStatus;
+  let paymentStatus = 'pending';
+
+  if (BARION_SUCCESS_STATUSES.has(barionStatus)) {
+    paymentStatus = 'paid';
+    const paidAmount = buildPaymentAmount(appointment);
+    const updates = {
+      paymentStatus,
+      paidAmount
+    };
+
+    if (String(appointment.status || '').toLowerCase() === 'pending') {
+      updates.status = 'confirmed';
+    }
+
+    await appointment.update(updates);
+    if (prevPaymentStatus !== 'paid') {
+      await notifyPaymentSucceeded(appointment, paidAmount);
+    }
+  } else if (BARION_FAILED_STATUSES.has(barionStatus)) {
+    paymentStatus = 'failed';
+    await appointment.update({ paymentStatus });
+    if (prevPaymentStatus !== 'failed') {
+      const amount = buildPaymentAmount(appointment);
+      await notifyPaymentFailed(appointment, amount);
+    }
+  } else {
+    await appointment.update({ paymentStatus: 'pending' });
+  }
+
+  return {
+    ok: true,
+    paymentStatus,
+    barionStatus,
+    appointmentStatus: appointment.status
+  };
 };
 
 export const startBarionPayment = async (req, res) => {
@@ -139,7 +190,7 @@ export const startBarionPayment = async (req, res) => {
       barionPaymentRequestId: data.PaymentRequestId || paymentRequestId
     });
 
-    const redirectUrl = `${BARION_GATEWAY}?Id=${data.PaymentId}`;
+    const redirectUrl = data.GatewayUrl || data.GatewayURL || `${BARION_GATEWAY}?Id=${data.PaymentId}`;
     await notifyPaymentStarted(appointment, amount, redirectUrl);
     res.json({ paymentId: data.PaymentId, redirectUrl });
   } catch (error) {
@@ -159,37 +210,16 @@ export const barionCallback = async (req, res) => {
       return res.status(404).json({ error: 'Idopont nem talalhato' });
     }
 
-    const state = await fetchBarionState(paymentId);
-    if (!state.ok) {
-      return res.status(400).json({ error: 'Fizetesi statusz nem elerheto' });
+    const result = await syncAppointmentWithBarionState(appointment, paymentId);
+    if (!result.ok) {
+      return res.status(400).json({ error: result.error });
     }
 
-    const status = state.data?.Status || 'Unknown';
-    let paymentStatus = 'pending';
-
-    const prevStatus = appointment.paymentStatus;
-    if (status === 'Succeeded') {
-      paymentStatus = 'paid';
-      const paidAmount = buildPaymentAmount(appointment);
-      await appointment.update({
-        paymentStatus,
-        paidAmount
-      });
-      if (prevStatus !== 'paid') {
-        await notifyPaymentSucceeded(appointment, paidAmount);
-      }
-    } else if (status === 'Failed') {
-      paymentStatus = 'failed';
-      await appointment.update({ paymentStatus });
-      if (prevStatus !== 'failed') {
-        const amount = buildPaymentAmount(appointment);
-        await notifyPaymentFailed(appointment, amount);
-      }
-    } else {
-      await appointment.update({ paymentStatus: 'pending' });
-    }
-
-    res.json({ status: paymentStatus });
+    res.json({
+      status: result.paymentStatus,
+      barionStatus: result.barionStatus,
+      appointmentStatus: result.appointmentStatus
+    });
   } catch (error) {
     res.status(500).json({ error: 'Barion callback hiba' });
   }
@@ -214,34 +244,16 @@ export const barionStatus = async (req, res) => {
       return res.status(400).json({ error: 'Nincs Barion fizetés' });
     }
 
-    const state = await fetchBarionState(appointment.barionPaymentId);
-    if (!state.ok) {
-      return res.status(400).json({ error: 'Fizetesi statusz nem elerheto' });
+    const result = await syncAppointmentWithBarionState(appointment, appointment.barionPaymentId);
+    if (!result.ok) {
+      return res.status(400).json({ error: result.error });
     }
 
-    const status = state.data?.Status || 'Unknown';
-    let paymentStatus = 'pending';
-
-    const prevStatus = appointment.paymentStatus;
-    if (status === 'Succeeded') {
-      paymentStatus = 'paid';
-      const paidAmount = buildPaymentAmount(appointment);
-      await appointment.update({ paymentStatus, paidAmount });
-      if (prevStatus !== 'paid') {
-        await notifyPaymentSucceeded(appointment, paidAmount);
-      }
-    } else if (status === 'Failed') {
-      paymentStatus = 'failed';
-      await appointment.update({ paymentStatus });
-      if (prevStatus !== 'failed') {
-        const amount = buildPaymentAmount(appointment);
-        await notifyPaymentFailed(appointment, amount);
-      }
-    } else {
-      await appointment.update({ paymentStatus: 'pending' });
-    }
-
-    res.json({ status: paymentStatus, barionStatus: status });
+    res.json({
+      status: result.paymentStatus,
+      barionStatus: result.barionStatus,
+      appointmentStatus: result.appointmentStatus
+    });
   } catch (error) {
     res.status(500).json({ error: 'Statusz lekeres sikertelen' });
   }
